@@ -1,0 +1,3266 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Maths-2 Week 7 — Complete Interactive Study Notes</title>
+<style>
+/* ==========================================================================
+   1. DESIGN TOKENS — LIGHT & DARK THEMES (GOOGLE SITES SAFE)
+   ========================================================================== */
+:root,
+.m2w7-app {
+  --bg-page: #f5f7fb;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f0f4fa;
+  --bg-code: #eef2f9;
+  --text-main: #182230;
+  --text-muted: #4b586e;
+  --text-soft: #66758f;
+  --border-light: #dce4f0;
+  --border-strong: #c2d0e4;
+  --accent-primary: #2563eb;
+  --accent-secondary: #7c3aed;
+  --accent-teal: #0d9488;
+  --accent-rose: #e11d48;
+  --accent-amber: #d97706;
+  --accent-green: #15803d;
+
+  /* Mild pastel bubble backgrounds */
+  --bubble-sky-bg: #eef6ff;
+  --bubble-sky-border: #bfdbfe;
+  --bubble-mint-bg: #ecfdf5;
+  --bubble-mint-border: #a7f3d0;
+  --bubble-amber-bg: #fffbeb;
+  --bubble-amber-border: #fde68a;
+  --bubble-lavender-bg: #f5f3ff;
+  --bubble-lavender-border: #ddd6fe;
+  --bubble-rose-bg: #fff1f2;
+  --bubble-rose-border: #fecdd3;
+
+  /* Mild animated important border */
+  --anim-bg: #f8faff;
+  --anim-c1: #93c5fd;
+  --anim-c2: #c4b5fd;
+  --anim-c3: #5eead4;
+  --anim-glow: rgba(37, 99, 235, 0.12);
+
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.07);
+  --topbar-bg: rgba(255, 255, 255, 0.94);
+  --canvas-bg: #fbfdff;
+  --canvas-grid: #e2e8f0;
+  --canvas-axis: #64748b;
+}
+
+[data-theme="dark"],
+.m2w7-app[data-theme="dark"] {
+  --bg-page: #0c1220;
+  --bg-surface: #131c2e;
+  --bg-subtle: #1a253b;
+  --bg-code: #1e2b45;
+  --text-main: #edf2f7;
+  --text-muted: #b6c4d9;
+  --text-soft: #8c9eb8;
+  --border-light: #263552;
+  --border-strong: #374b73;
+  --accent-primary: #60a5fa;
+  --accent-secondary: #a78bfa;
+  --accent-teal: #2dd4bf;
+  --accent-rose: #fb7185;
+  --accent-amber: #fbbf24;
+  --accent-green: #4ade80;
+
+  --bubble-sky-bg: rgba(59, 130, 246, 0.14);
+  --bubble-sky-border: rgba(96, 165, 250, 0.36);
+  --bubble-mint-bg: rgba(16, 185, 129, 0.14);
+  --bubble-mint-border: rgba(45, 212, 191, 0.36);
+  --bubble-amber-bg: rgba(245, 158, 11, 0.14);
+  --bubble-amber-border: rgba(251, 191, 36, 0.36);
+  --bubble-lavender-bg: rgba(139, 92, 246, 0.15);
+  --bubble-lavender-border: rgba(167, 139, 250, 0.38);
+  --bubble-rose-bg: rgba(244, 63, 94, 0.14);
+  --bubble-rose-border: rgba(251, 113, 133, 0.36);
+
+  --anim-bg: #162138;
+  --anim-c1: #3b82f6;
+  --anim-c2: #8b5cf6;
+  --anim-c3: #14b8a6;
+  --anim-glow: rgba(96, 165, 250, 0.18);
+
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.38);
+  --topbar-bg: rgba(19, 28, 46, 0.94);
+  --canvas-bg: #0f172a;
+  --canvas-grid: #1e293b;
+  --canvas-axis: #94a3b8;
+}
+
+/* ==========================================================================
+   2. RESET & FULL END-TO-END WIDTH LAYOUT FOR GOOGLE SITES
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  font-size: 16px;
+  overflow-x: hidden;
+  background: var(--bg-page);
+  color: var(--text-main);
+}
+
+.m2w7-app {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--bg-page);
+  color: var(--text-main);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+  line-height: 1.68;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* ==========================================================================
+   3. STICKY TOP BAR & DARK MODE SWITCH
+   ========================================================================== */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  background: var(--topbar-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.topbar-inner {
+  width: 100%;
+  padding: 10px clamp(14px, 2.2vw, 32px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-teal));
+  box-shadow: 0 0 10px var(--anim-glow);
+}
+
+.brand-title {
+  font-weight: 800;
+  font-size: 0.98rem;
+  letter-spacing: -0.01em;
+  color: var(--text-main);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.83rem;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent-primary);
+  background: var(--bg-subtle);
+  border-color: var(--border-light);
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border-strong);
+  color: var(--text-main);
+  padding: 6px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 700;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-1px);
+}
+
+.toggle-track {
+  width: 34px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--border-strong);
+  position: relative;
+  transition: background 0.25s ease;
+}
+
+.m2w7-app[data-theme="dark"] .toggle-track {
+  background: var(--accent-primary);
+}
+
+.toggle-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ffffff;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.25s ease;
+}
+
+.m2w7-app[data-theme="dark"] .toggle-thumb {
+  transform: translateX(16px);
+}
+
+.progress-track {
+  width: 100%;
+  height: 3px;
+  background: transparent;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary), var(--accent-teal));
+  transition: width 0.1s linear;
+}
+
+/* ==========================================================================
+   4. HERO BANNER & FULL-WIDTH MAIN CONTAINER
+   ========================================================================== */
+.hero {
+  width: 100%;
+  padding: 28px clamp(14px, 2.5vw, 36px) 24px;
+  background: linear-gradient(125deg, var(--bg-surface) 0%, var(--bg-subtle) 100%);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.hero-tag {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-primary);
+  background: var(--bubble-sky-bg);
+  border: 1px solid var(--bubble-sky-border);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.55rem, 2.8vw, 2.35rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.hero p {
+  margin: 0;
+  max-width: 980px;
+  color: var(--text-muted);
+  font-size: 0.98rem;
+}
+
+.main-wrap {
+  width: 100%;
+  padding: 22px clamp(12px, 2vw, 32px) 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ==========================================================================
+   5. SECTION CARDS & HEADINGS
+   ========================================================================== */
+.section-card {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: clamp(18px, 2.2vw, 30px);
+  box-shadow: var(--shadow-sm);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-light);
+  flex-wrap: wrap;
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--accent-primary);
+  color: #ffffff;
+}
+
+.badge-purple { background: var(--accent-secondary); }
+.badge-teal   { background: var(--accent-teal); }
+.badge-amber  { background: var(--accent-amber); }
+.badge-rose   { background: var(--accent-rose); }
+.badge-green  { background: var(--accent-green); }
+
+.section-header h2 {
+  margin: 0;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  letter-spacing: -0.015em;
+  color: var(--text-main);
+}
+
+.subsection-title {
+  margin: 24px 0 10px;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.subsection-title::before {
+  content: "";
+  width: 4px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--accent-primary);
+  display: inline-block;
+}
+
+/* ==========================================================================
+   6. IMPORTANT STATEMENT / FORMULA — MILD ANIMATED BORDER
+   ========================================================================== */
+@keyframes borderFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes gentleHalo {
+  0%, 100% { box-shadow: 0 0 0 0 var(--anim-glow); }
+  50%      { box-shadow: 0 0 18px 2px var(--anim-glow); }
+}
+
+.important-anim {
+  position: relative;
+  border-radius: 14px;
+  padding: 2.5px;
+  margin: 16px 0;
+  background: linear-gradient(120deg, var(--anim-c1), var(--anim-c2), var(--anim-c3), var(--anim-c1));
+  background-size: 260% 260%;
+  animation: borderFlow 6s ease infinite, gentleHalo 4.5s ease-in-out infinite;
+}
+
+.important-anim-inner {
+  background: var(--anim-bg);
+  border-radius: 12px;
+  padding: 15px 18px;
+}
+
+.important-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent-primary);
+  margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   7. SPECIAL INFORMATION — MILD COLOR BUBBLE HIGHLIGHTS & ANALOGY BOXES
+   ========================================================================== */
+.special-bubble {
+  border-radius: 18px;
+  padding: 13px 18px;
+  margin: 14px 0;
+  border: 1.5px solid var(--bubble-sky-border);
+  background: var(--bubble-sky-bg);
+  font-size: 0.95rem;
+  color: var(--text-main);
+}
+
+.bubble-sky      { background: var(--bubble-sky-bg); border-color: var(--bubble-sky-border); }
+.bubble-mint     { background: var(--bubble-mint-bg); border-color: var(--bubble-mint-border); }
+.bubble-amber    { background: var(--bubble-amber-bg); border-color: var(--bubble-amber-border); }
+.bubble-lavender { background: var(--bubble-lavender-bg); border-color: var(--bubble-lavender-border); }
+.bubble-rose     { background: var(--bubble-rose-bg); border-color: var(--bubble-rose-border); }
+
+.bubble-title {
+  font-weight: 800;
+  display: inline-block;
+  margin-right: 6px;
+  color: var(--text-main);
+}
+
+.analogy-box {
+  background: var(--bg-subtle);
+  border-left: 4px solid var(--accent-teal);
+  border-radius: 0 12px 12px 0;
+  padding: 13px 17px;
+  margin: 12px 0 16px;
+  color: var(--text-main);
+}
+
+.analogy-box strong {
+  color: var(--accent-teal);
+}
+
+/* ==========================================================================
+   8. MATHEMATICAL TYPOGRAPHY, MATRICES, FRACTIONS & ALIGNED STEPS
+   ========================================================================== */
+.math {
+  font-family: 'Cambria Math', 'STIX Two Math', Georgia, serif;
+  font-size: 1.04em;
+  white-space: nowrap;
+}
+
+.math-var {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 600;
+}
+
+.math-display {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-family: 'Cambria Math', Georgia, serif;
+  font-size: 1.08rem;
+  overflow-x: auto;
+  color: var(--text-main);
+}
+
+.mat {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 3px;
+  padding: 2px 6px;
+  border-left: 2px solid var(--text-main);
+  border-right: 2px solid var(--text-main);
+  border-radius: 6px;
+  line-height: 1.35;
+}
+
+.mat-grid {
+  display: grid;
+  gap: 2px 12px;
+  text-align: center;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 0.92rem;
+}
+
+.mat-c2 { grid-template-columns: repeat(2, auto); }
+.mat-c3 { grid-template-columns: repeat(3, auto); }
+.mat-c1 { grid-template-columns: auto; }
+
+.frac {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  vertical-align: middle;
+  margin: 0 4px;
+  font-size: 0.92em;
+  line-height: 1.2;
+}
+
+.frac .num {
+  border-bottom: 1.5px solid var(--text-main);
+  padding: 0 5px 2px;
+}
+
+.frac .den {
+  padding: 2px 5px 0;
+}
+
+.t-rep {
+  display: inline-flex;
+  align-items: center;
+  font-family: Georgia, serif;
+  font-weight: 700;
+  margin: 0 2px;
+}
+
+.t-scripts {
+  display: inline-flex;
+  flex-direction: column;
+  font-size: 0.68em;
+  line-height: 1.05;
+  margin-left: 3px;
+  text-align: left;
+  font-weight: 700;
+}
+
+.t-top { color: var(--accent-secondary); }
+.t-bot { color: var(--accent-primary); }
+
+.step-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0;
+}
+
+.step-item {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 12px;
+  align-items: start;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 11px 14px;
+}
+
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--accent-primary);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.84rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.align-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 8px 0;
+  font-size: 0.95rem;
+}
+
+.align-table td {
+  padding: 4px 8px;
+  vertical-align: middle;
+}
+
+.align-table td.lhs {
+  text-align: right;
+  font-weight: 600;
+  white-space: nowrap;
+  width: 1%;
+}
+
+.align-table td.eq-sign {
+  text-align: center;
+  font-weight: 800;
+  width: 24px;
+  color: var(--accent-primary);
+}
+
+.align-table td.rhs {
+  text-align: left;
+}
+
+.align-table td.note {
+  text-align: left;
+  color: var(--text-soft);
+  font-size: 0.86rem;
+  font-style: italic;
+}
+
+/* ==========================================================================
+   9. CONCEPT HIERARCHY FLOWCHART
+   ========================================================================== */
+.flowchart-wrap {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.flow-root {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  color: #ffffff;
+  padding: 12px 26px;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-align: center;
+  box-shadow: var(--shadow-md);
+}
+
+.flow-connector-v {
+  width: 2px;
+  height: 18px;
+  background: var(--border-strong);
+}
+
+.flow-branches {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.flow-branch {
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border-light);
+  border-radius: 14px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.flow-branch:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-primary);
+}
+
+.flow-origin {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-soft);
+}
+
+.flow-main-node {
+  display: block;
+  text-decoration: none;
+  background: var(--bg-surface);
+  border: 2px solid var(--accent-primary);
+  color: var(--text-main);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-weight: 800;
+  font-size: 0.96rem;
+  text-align: center;
+}
+
+.flow-main-node.c-purple { border-color: var(--accent-secondary); }
+.flow-main-node.c-teal   { border-color: var(--accent-teal); }
+.flow-main-node.c-amber  { border-color: var(--accent-amber); }
+
+.flow-arrow-down {
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.flow-sublist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.flow-sublist li {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.flow-sublist li strong {
+  color: var(--text-main);
+}
+
+/* ==========================================================================
+   10. INTERACTIVE DASHBOARDS, TABLES, DIAGRAMS & EXAMPLES
+   ========================================================================== */
+.dashboard-card {
+  width: 100%;
+  background: var(--bg-subtle);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 18px 0;
+}
+
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.dash-title {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dash-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-teal);
+  color: #ffffff;
+}
+
+.dash-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.dash-btn {
+  background: var(--bg-surface);
+  color: var(--text-main);
+  border: 1.5px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 7px 13px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.18s ease;
+}
+
+.dash-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+}
+
+.dash-btn.active {
+  background: var(--accent-primary);
+  color: #ffffff;
+  border-color: var(--accent-primary);
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+.dash-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.basis-visual-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 18px 12px;
+  background: var(--bg-surface);
+  border-radius: 12px;
+  border: 1px solid var(--border-light);
+}
+
+.basis-eq-op {
+  font-family: Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text-main);
+  padding: 0 4px;
+  line-height: 1;
+}
+
+.basis-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.8px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.basis-box.highlight-q { border-color: var(--accent-secondary); }
+.basis-box.highlight-a { border-color: var(--accent-teal); }
+.basis-box.highlight-p { border-color: var(--accent-primary); }
+
+.cancel-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.cancel-g { background: var(--bubble-lavender-bg); color: var(--accent-secondary); border: 1px solid var(--bubble-lavender-border); }
+.cancel-b { background: var(--bubble-sky-bg); color: var(--accent-primary); border: 1px solid var(--bubble-sky-border); }
+
+.matrix-input-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 74px);
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.matrix-input-grid input {
+  width: 100%;
+  padding: 7px 8px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-subtle);
+  color: var(--text-main);
+  font-weight: 700;
+  text-align: center;
+  font-size: 0.96rem;
+}
+
+.stat-pills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.stat-pill {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  padding: 8px 10px;
+  text-align: center;
+}
+
+.stat-pill .lbl {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-soft);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.stat-pill .val {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.verdict-banner {
+  margin-top: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  border: 1.5px solid var(--border-light);
+}
+
+.verdict-pass { background: var(--bubble-mint-bg); border-color: var(--bubble-mint-border); color: var(--accent-green); }
+.verdict-warn { background: var(--bubble-amber-bg); border-color: var(--bubble-amber-border); color: var(--accent-amber); }
+.verdict-fail { background: var(--bubble-rose-bg); border-color: var(--bubble-rose-border); color: var(--accent-rose); }
+
+.canvas-wrap {
+  width: 100%;
+  min-height: 320px;
+  background: var(--canvas-bg);
+  border: 1.5px solid var(--border-light);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.canvas-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 320px;
+}
+
+.slider-group {
+  margin: 8px 0;
+}
+
+.slider-group label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--text-muted);
+}
+
+.slider-group input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent-primary);
+  cursor: pointer;
+}
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 14px 0;
+}
+
+.styled-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+}
+
+.styled-table th,
+.styled-table td {
+  padding: 10px 13px;
+  border: 1px solid var(--border-light);
+  text-align: left;
+  vertical-align: top;
+}
+
+.styled-table th {
+  background: var(--bg-subtle);
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+/* Diagrams */
+.diagram-box {
+  width: 100%;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 16px;
+  margin: 14px 0;
+  text-align: center;
+}
+
+.diagram-caption {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  font-weight: 600;
+}
+
+/* Examples */
+.examples-block {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.example-card {
+  border: 1.5px solid var(--border-light);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-surface);
+}
+
+.example-header {
+  background: var(--bg-subtle);
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.example-title {
+  font-weight: 800;
+  font-size: 0.96rem;
+  color: var(--text-main);
+}
+
+.example-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bubble-sky-bg);
+  color: var(--accent-primary);
+  border: 1px solid var(--bubble-sky-border);
+}
+
+.example-tag.added {
+  background: var(--bubble-lavender-bg);
+  color: var(--accent-secondary);
+  border-color: var(--bubble-lavender-border);
+}
+
+.example-body {
+  padding: 14px 16px;
+}
+
+/* End-section grids */
+.formula-grid,
+.mistake-grid,
+.glossary-grid,
+.revision-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.formula-card,
+.mistake-card,
+.glossary-item,
+.revision-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.mistake-wrong {
+  color: var(--accent-rose);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.mistake-fix {
+  color: var(--accent-green);
+  font-weight: 600;
+}
+
+.glossary-term {
+  font-weight: 800;
+  color: var(--accent-primary);
+  margin-bottom: 4px;
+  font-size: 0.96rem;
+}
+
+.footer-bar {
+  width: 100%;
+  text-align: center;
+  padding: 18px;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border-light);
+  background: var(--bg-surface);
+}
+
+@media (max-width: 720px) {
+  .align-table td.note { display: block; padding-top: 0; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+<div id="m2w7App" class="m2w7-app" data-theme="light">
+
+<!-- ========================================================================
+     STICKY TOP BAR WITH DARK MODE SWITCH
+     ======================================================================== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-group">
+      <span class="brand-dot"></span>
+      <span class="brand-title">Maths-2 &middot; Week 7 Complete Study Hub</span>
+    </div>
+
+    <nav class="nav-links" aria-label="Quick section navigation">
+      <a href="#flowchart">Flowchart</a>
+      <a href="#mod1">1. Equivalent</a>
+      <a href="#mod2">2. Similar</a>
+      <a href="#mod3">3. Affine</a>
+      <a href="#mod4">4. Inner Product &amp; Norm</a>
+      <a href="#formulas">Formulas</a>
+      <a href="#mistakes">Mistakes</a>
+      <a href="#glossary">Glossary</a>
+      <a href="#revision">Quick Revision</a>
+    </nav>
+
+    <button id="themeToggle" class="theme-toggle" type="button" aria-label="Toggle dark mode">
+      <span id="themeIcon">&#9728;&#65039;</span>
+      <span id="themeLabel">Light</span>
+      <span class="toggle-track"><span class="toggle-thumb"></span></span>
+    </button>
+  </div>
+  <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+</header>
+
+<!-- ========================================================================
+     HERO HEADER
+     ======================================================================== -->
+<section class="hero">
+  <span class="hero-tag">Linear Algebra &middot; Week 7 Master Notes</span>
+  <h1>Equivalent &amp; Similar Matrices, Affine Spaces, Inner Products &amp; Norms</h1>
+  <p>Clear step-by-step derivations, intuitive mental models, live interactive visual dashboards, worked examples, formula notation breakdowns, common exam traps, and rapid revision cards—designed end-to-end for effortless reading.</p>
+</section>
+
+<main class="main-wrap">
+
+  <!-- ======================================================================
+       CONCEPT HIERARCHY FLOWCHART
+       ====================================================================== -->
+  <section id="flowchart" class="section-card">
+    <div class="section-header">
+      <span class="section-badge badge-teal">Concept Map</span>
+      <h2>Week 7 Concept Hierarchy &amp; Flow</h2>
+    </div>
+    <p style="margin-top:0; color:var(--text-muted);">Every Week 7 topic builds directly on earlier linear algebra foundations (row operations, rank, linear maps, and vector subspaces). Click any main concept box to jump straight to that module.</p>
+
+    <div class="flowchart-wrap">
+      <div class="flow-root">Linear Algebra Core (Matrices, Linear Maps &amp; Vector Spaces)</div>
+      <div class="flow-connector-v"></div>
+
+      <div class="flow-branches">
+        <div class="flow-branch">
+          <span class="flow-origin">Comes from: Row/Col Ops, Rank &amp; Matrix of T</span>
+          <a href="#mod1" class="flow-main-node">1. Equivalent Matrices (m &times; n)</a>
+          <div class="flow-arrow-down">&#8595; flows into</div>
+          <ul class="flow-sublist">
+            <li><strong>Algebraic Form:</strong> B = QAP (Q, P invertible)</li>
+            <li><strong>IFF Rule:</strong> Same Order &amp; Same Rank</li>
+            <li><strong>Equivalence Relation:</strong> Reflexive, Symmetric, Transitive</li>
+            <li><strong>Change of Basis:</strong> Same T under different domain/codomain bases</li>
+          </ul>
+        </div>
+
+        <div class="flow-branch">
+          <span class="flow-origin">Comes from: Special Case of Equivalence (Q = P<sup>&minus;1</sup>)</span>
+          <a href="#mod2" class="flow-main-node c-purple">2. Similar Matrices (n &times; n)</a>
+          <div class="flow-arrow-down">&#8595; flows into</div>
+          <ul class="flow-sublist">
+            <li><strong>Strict Form:</strong> B = P<sup>&minus;1</sup>AP (square only)</li>
+            <li><strong>Necessary Invariants:</strong> Same Rank, Det &amp; Trace</li>
+            <li><strong>Strict Classes:</strong> Only I<sub>n</sub> ~ I<sub>n</sub>; only &alpha;I ~ &alpha;I</li>
+            <li><strong>Change of Basis:</strong> [T]<sub>&gamma;</sub><sup>&gamma;</sup> = P<sup>&minus;1</sup>[T]<sub>&beta;</sub><sup>&beta;</sup>P</li>
+          </ul>
+        </div>
+
+        <div class="flow-branch">
+          <span class="flow-origin">Comes from: Vector Subspaces &amp; Linear Maps</span>
+          <a href="#mod3" class="flow-main-node c-teal">3. Affine Subspaces &amp; Maps</a>
+          <div class="flow-arrow-down">&#8595; flows into</div>
+          <ul class="flow-sublist">
+            <li><strong>Shifted Subspace:</strong> L = v + U (U unique, v not unique)</li>
+            <li><strong>Dimension:</strong> dim(L) = dim(U) in &Ropf;&sup2; &amp; &Ropf;&sup3;</li>
+            <li><strong>Linear Systems:</strong> Ax = 0 (Null) &rarr; Ax = b (Affine)</li>
+            <li><strong>Affine Map:</strong> T(u) = f(u + v) &minus; f(v) is linear</li>
+          </ul>
+        </div>
+
+        <div class="flow-branch">
+          <span class="flow-origin">Comes from: Vectors in &Ropf;<sup>n</sup> &amp; Geometry</span>
+          <a href="#mod4" class="flow-main-node c-amber">4. Inner Products &amp; Norms</a>
+          <div class="flow-arrow-down">&#8595; flows into</div>
+          <ul class="flow-sublist">
+            <li><strong>Euclidean Tools:</strong> Length &Vert;u&Vert;, Dot Product u&middot;v, Angle &theta;</li>
+            <li><strong>Inner Product &langle;&middot;,&middot;&rangle;:</strong> Positivity, Symmetry, Bilinearity</li>
+            <li><strong>Norm &Vert;&middot;&Vert;:</strong> Positivity, Triangle Inequality, Homogeneity</li>
+            <li><strong>Bridge Formula:</strong> &Vert;u&Vert; = &radic;&langle;u, u&rangle;</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       MODULE 1: EQUIVALENT MATRICES
+       ====================================================================== -->
+  <section id="mod1" class="section-card">
+    <div class="section-header">
+      <span class="section-badge">Module 1</span>
+      <h2>Equivalent Matrices &amp; Change of Basis</h2>
+    </div>
+
+    <div class="analogy-box">
+      <strong>Intuitive Picture:</strong> Imagine describing the exact same physical room using meters versus feet, or measuring from two different corners. The numbers in your blueprint change, yet the room itself has not changed. <strong>Equivalent matrices</strong> are two numerical blueprints of the same size representing the <strong>exact same linear transformation</strong> under different coordinate bases—or one matrix reshaped into another through valid row and column moves.
+    </div>
+
+    <h3 class="subsection-title">1.1 Three Ways to Understand Matrix Equivalence</h3>
+
+    <div class="important-anim">
+      <div class="important-anim-inner">
+        <div class="important-label">&#10024; Core Definition &amp; Key Formula</div>
+        <p style="margin:0 0 8px;">Let <span class="math-var">A</span> and <span class="math-var">B</span> be two matrices of the <strong>same order</strong> <span class="math">m &times; n</span>. We say <span class="math-var">A</span> is <strong>equivalent</strong> to <span class="math-var">B</span> (written <span class="math">A ~ B</span>) if there exist an <strong>invertible</strong> square matrix <span class="math-var">Q</span> of order <span class="math">m &times; m</span> and an <strong>invertible</strong> square matrix <span class="math-var">P</span> of order <span class="math">n &times; n</span> such that:</p>
+        <div class="math-display">
+          <span><strong>B</strong><sub>m&times;n</sub></span>
+          <span>=</span>
+          <span><strong>Q</strong><sub>m&times;m</sub></span>
+          <span><strong>A</strong><sub>m&times;n</sub></span>
+          <span><strong>P</strong><sub>n&times;n</sub></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Perspective</th>
+            <th>Plain Explanation</th>
+            <th>Mathematical Statement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Algebraic</strong></td>
+            <td>Multiply <span class="math-var">A</span> on the left by an invertible matrix <span class="math-var">Q</span> and on the right by an invertible matrix <span class="math-var">P</span>.</td>
+            <td><span class="math">B = QAP</span>, with <span class="math">det(Q) &ne; 0</span>, <span class="math">det(P) &ne; 0</span></td>
+          </tr>
+          <tr>
+            <td><strong>2. Row &amp; Column Operations</strong></td>
+            <td>Transform <span class="math-var">A</span> into <span class="math-var">B</span> via elementary row operations (<span class="math">R<sub>i</sub> &harr; R<sub>j</sub></span>, <span class="math">R<sub>i</sub> &rarr; kR<sub>i</sub></span>, <span class="math">R<sub>i</sub> &rarr; R<sub>i</sub> + kR<sub>j</sub></span>) and/or column operations.</td>
+            <td>Every intermediate matrix during row reduction to Row Echelon Form is equivalent to <span class="math-var">A</span>.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Linear Transformations</strong></td>
+            <td>Represent the <em>same</em> linear transformation <span class="math">T: V &rarr; W</span> using different ordered bases for domain and codomain.</td>
+            <td><span class="t-rep">[T]<span class="t-scripts"><span class="t-top">&gamma;<sub>1</sub></span><span class="t-bot">&beta;<sub>1</sub></span></span></span> &sim; <span class="t-rep">[T]<span class="t-scripts"><span class="t-top">&gamma;<sub>2</sub></span><span class="t-bot">&beta;<sub>2</sub></span></span></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="special-bubble bubble-sky">
+      <span class="bubble-title">Special Note on Invertibility:</span> Saying <span class="math-var">P</span> and <span class="math-var">Q</span> are <em>invertible</em> automatically implies they are <strong>square matrices</strong>, because rectangular matrices cannot have inverses. Notice how orders match seamlessly in multiplication: <span class="math">(m &times; m)(m &times; n)(n &times; n) = m &times; n</span>.
+    </div>
+
+    <h3 class="subsection-title">1.2 The Fast Test: Necessary &amp; Sufficient Condition</h3>
+
+    <div class="important-anim">
+      <div class="important-anim-inner">
+        <div class="important-label">&#9889; Exam-Critical Theorem (If and Only If)</div>
+        <p style="margin:0;"><strong>Two matrices of the same order are equivalent IF AND ONLY IF they have the same rank.</strong></p>
+        <div class="math-display">
+          <span>A<sub>m&times;n</sub> ~ B<sub>m&times;n</sub></span>
+          <span>&nbsp;&hArr;&nbsp;</span>
+          <span>Rank(A) = Rank(B)</span>
+        </div>
+        <p style="margin:0; font-size:0.93rem; color:var(--text-muted);">Both directions hold: if they are equivalent, their ranks match; and if two same-order matrices share the same rank, they are guaranteed equivalent—no need to compute <span class="math-var">Q</span> and <span class="math-var">P</span>.</p>
+      </div>
+    </div>
+
+    <div class="special-bubble bubble-amber">
+      <span class="bubble-title">Mandatory First Check — Same Order!</span> Suppose <span class="math-var">A</span> is <span class="math">2 &times; 3</span> and <span class="math-var">B</span> is <span class="math">2 &times; 4</span>, and both have <span class="math">Rank = 2</span>. Are they equivalent? <strong>NO!</strong> Equivalence is not even defined for matrices of different orders. Always check order first, then rank.
+    </div>
+
+    <h3 class="subsection-title">1.3 Equivalence of Matrices is an Equivalence Relation</h3>
+    <p>A relation <span class="math-var">R</span> on a set <span class="math-var">S</span> is an <strong>equivalence relation</strong> iff it is <strong>Reflexive</strong> (<span class="math">(a,a)&isin;R</span> for all <span class="math">a</span>), <strong>Symmetric</strong> (<span class="math">(a,b)&isin;R &rArr; (b,a)&isin;R</span>), and <strong>Transitive</strong> (<span class="math">(a,b),(b,c)&isin;R &rArr; (a,c)&isin;R</span>). On <span class="math">S = {1, 2}</span>, <span class="math">R = {(1,2), (2,1), (1,1)}</span> is symmetric and transitive but fails reflexivity since <span class="math">(2,2) &notin; R</span>.</p>
+
+    <p>On <span class="math">M<sub>m&times;n</sub>(&Ropf;)</span> (the set of all <span class="math">m &times; n</span> real matrices), matrix equivalence satisfies all three properties:</p>
+
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div>
+          <strong>Reflexive (<span class="math">A ~ A</span>):</strong>
+          <table class="align-table">
+            <tr><td class="lhs">Rank view:</td><td class="eq-sign">&rArr;</td><td class="rhs"><span class="math">Rank(A) = Rank(A)</span></td><td class="note">Every matrix matches its own rank</td></tr>
+            <tr><td class="lhs">Algebraic view:</td><td class="eq-sign">&rArr;</td><td class="rhs"><span class="math">A = I<sub>m</sub> A I<sub>n</sub></span></td><td class="note">Choose Q = I<sub>m</sub>, P = I<sub>n</sub> (both invertible)</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div>
+          <strong>Symmetric (<span class="math">A ~ B &rArr; B ~ A</span>):</strong>
+          <table class="align-table">
+            <tr><td class="lhs">Given A ~ B:</td><td class="eq-sign">&rArr;</td><td class="rhs"><span class="math">B = QAP</span></td><td class="note">Q, P are invertible</td></tr>
+            <tr><td class="lhs">Multiply Q<sup>&minus;1</sup> (left), P<sup>&minus;1</sup> (right):</td><td class="eq-sign">&rArr;</td><td class="rhs"><span class="math">Q<sup>&minus;1</sup> B P<sup>&minus;1</sup> = (Q<sup>&minus;1</sup>Q) A (PP<sup>&minus;1</sup>) = I A I = A</span></td><td class="note">Pre- and post-multiply by inverses</td></tr>
+            <tr><td class="lhs">Let Q' = Q<sup>&minus;1</sup>, P' = P<sup>&minus;1</sup>:</td><td class="eq-sign">&rArr;</td><td class="rhs"><span class="math">A = Q' B P'</span> &nbsp;&rArr;&nbsp; <span class="math">B ~ A</span></td><td class="note">Inverses of invertible matrices are invertible</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div>
+          <strong>Transitive (<span class="math">A ~ B</span> and <span class="math">B ~ C &rArr; A ~ C</span>):</strong>
+          <table class="align-table">
+            <tr><td class="lhs">Given A ~ B &amp; B ~ C:</td><td class="eq-sign">&rArr;</td><td class="rhs"><span class="math">B = QAP</span> &nbsp;and&nbsp; <span class="math">C = Q'BP'</span></td><td class="note">Q, P, Q', P' invertible</td></tr>
+            <tr><td class="lhs">Substitute B into C:</td><td class="eq-sign">&rArr;</td><td class="rhs"><span class="math">C = Q'(QAP)P' = (Q'Q) A (PP')</span></td><td class="note">Matrix multiplication is associative</td></tr>
+            <tr><td class="lhs">Check invertibility:</td><td class="eq-sign">&rArr;</td><td class="rhs"><span class="math">det(Q'Q) = det(Q')det(Q) &ne; 0</span></td><td class="note">Same for PP' &rArr; C = Q''AP'' &rArr; A ~ C</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">1.4 Finding Q and P via the Change-of-Basis Thumb Rule</h3>
+    <p>Consider <span class="math">T: V &rarr; W</span>. Let <span class="math">&beta;<sub>1</sub> = {v<sub>1</sub>, &hellip;, v<sub>n</sub>}</span> and <span class="math">&beta;<sub>2</sub> = {u<sub>1</sub>, &hellip;, u<sub>n</sub>}</span> be two ordered bases for the <strong>domain <span class="math-var">V</span></strong>, and let <span class="math">&gamma;<sub>1</sub> = {w<sub>1</sub>, &hellip;, w<sub>m</sub>}</span> and <span class="math">&gamma;<sub>2</sub> = {x<sub>1</sub>, &hellip;, x<sub>m</sub>}</span> be two ordered bases for the <strong>codomain <span class="math-var">W</span></strong>.</p>
+
+    <div class="special-bubble bubble-lavender">
+      <span class="bubble-title">Notation Convention (Never Swap!):</span> In <span class="t-rep">[T]<span class="t-scripts"><span class="t-top">codomain</span><span class="t-bot">domain</span></span></span>, the <strong>domain basis always goes at the bottom</strong> and the <strong>codomain basis always goes at the top</strong>. So <span class="math">A = </span><span class="t-rep">[T]<span class="t-scripts"><span class="t-top">&gamma;<sub>1</sub></span><span class="t-bot">&beta;<sub>1</sub></span></span></span> and <span class="math">B = </span><span class="t-rep">[T]<span class="t-scripts"><span class="t-top">&gamma;<sub>2</sub></span><span class="t-bot">&beta;<sub>2</sub></span></span></span>.
+    </div>
+
+    <div class="important-anim">
+      <div class="important-anim-inner">
+        <div class="important-label">&#128161; Universal Change-of-Basis Thumb Rule (Works Even When Names Are Flipped!)</div>
+        <div class="math-display">
+          <span class="t-rep">[T]<span class="t-scripts"><span class="t-top">&gamma;<sub>2</sub></span><span class="t-bot">&beta;<sub>2</sub></span></span></span>
+          <span>=</span>
+          <span><strong>Q</strong></span>
+          <span class="t-rep">[T]<span class="t-scripts"><span class="t-top">&gamma;<sub>1</sub></span><span class="t-bot">&beta;<sub>1</sub></span></span></span>
+          <span><strong>P</strong></span>
+          <span>&nbsp;&rArr;&nbsp;</span>
+          <span class="t-rep">[T]<span class="t-scripts"><span class="t-top">&gamma;<sub>2</sub></span><span class="t-bot">&beta;<sub>2</sub></span></span></span>
+          <span>=</span>
+          <span class="t-rep">[I]<span class="t-scripts"><span class="t-top">&gamma;<sub>2</sub></span><span class="t-bot">&gamma;<sub>1</sub></span></span></span>
+          <span class="t-rep">[T]<span class="t-scripts"><span class="t-top">&gamma;<sub>1</sub></span><span class="t-bot">&beta;<sub>1</sub></span></span></span>
+          <span class="t-rep">[I]<span class="t-scripts"><span class="t-top">&beta;<sub>1</sub></span><span class="t-bot">&beta;<sub>2</sub></span></span></span>
+        </div>
+        <ol style="margin:6px 0 0; padding-left:20px;">
+          <li><strong>Pin the outer targets:</strong> Copy the target top basis (<span class="math">&gamma;<sub>2</sub></span>) to the top of <span class="math-var">Q</span>, and copy the target bottom basis (<span class="math">&beta;<sub>2</sub></span>) to the bottom of <span class="math-var">P</span>.</li>
+          <li><strong>Cancel the inner bases:</strong> Mirror <span class="math-var">A</span>'s top basis (<span class="math">&gamma;<sub>1</sub></span>) to the bottom of <span class="math-var">Q</span>, and mirror <span class="math-var">A</span>'s bottom basis (<span class="math">&beta;<sub>1</sub></span>) to the top of <span class="math-var">P</span> so adjacent matching bases cancel diagonally.</li>
+          <li><strong>Build each matrix column-by-column:</strong> Always express each vector of the <strong>bottom basis</strong> as a linear combination of the <strong>top basis</strong>, and stack the coefficients as columns.</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="step-list">
+      <div class="step-item">
+        <div class="step-num">P</div>
+        <div>
+          <strong>Constructing <span class="math-var">P</span> (express bottom <span class="math">&beta;<sub>2</sub></span> in terms of top <span class="math">&beta;<sub>1</sub></span>):</strong><br/>
+          Write <span class="math">u<sub>1</sub> = a<sub>11</sub>v<sub>1</sub> + a<sub>21</sub>v<sub>2</sub> + &hellip; + a<sub>n1</sub>v<sub>n</sub></span>, &hellip;, <span class="math">u<sub>n</sub> = a<sub>1n</sub>v<sub>1</sub> + a<sub>2n</sub>v<sub>2</sub> + &hellip; + a<sub>nn</sub>v<sub>n</sub></span>.<br/>
+          Then <span class="math">P = </span>
+          <span class="mat"><span class="mat-grid mat-c3"><span>a<sub>11</sub></span><span>&hellip;</span><span>a<sub>1n</sub></span><span>&vellip;</span><span>&ddots;</span><span>&vellip;</span><span>a<sub>n1</sub></span><span>&hellip;</span><span>a<sub>nn</sub></span></span></span>
+          (coefficients of <span class="math">u<sub>j</sub></span> form the <em>j</em>-th column).
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">Q</div>
+        <div>
+          <strong>Constructing <span class="math-var">Q</span> (express bottom <span class="math">&gamma;<sub>1</sub></span> in terms of top <span class="math">&gamma;<sub>2</sub></span>):</strong><br/>
+          Write <span class="math">w<sub>1</sub> = b<sub>11</sub>x<sub>1</sub> + b<sub>21</sub>x<sub>2</sub> + &hellip; + b<sub>m1</sub>x<sub>m</sub></span>, &hellip;, <span class="math">w<sub>m</sub> = b<sub>1m</sub>x<sub>1</sub> + b<sub>2m</sub>x<sub>2</sub> + &hellip; + b<sub>mm</sub>x<sub>m</sub></span>.<br/>
+          Then <span class="math">Q = </span>
+          <span class="mat"><span class="mat-grid mat-c3"><span>b<sub>11</sub></span><span>&hellip;</span><span>b<sub>1m</sub></span><span>&vellip;</span><span>&ddots;</span><span>&vellip;</span><span>b<sub>m1</sub></span><span>&hellip;</span><span>b<sub>mm</sub></span></span></span>
+          (coefficients of <span class="math">w<sub>j</sub></span> form the <em>j</em>-th column).
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE DASHBOARD 1: CHANGE-OF-BASIS THUMB RULE VISUALIZER -->
+    <div class="dashboard-card">
+      <div class="dash-header">
+        <div class="dash-title">&#9881;&#65039; Interactive Dashboard 1: Change-of-Basis Thumb Rule Visualizer</div>
+        <span class="dash-pill">Live Rule Builder</span>
+      </div>
+      <p style="margin:0 0 12px; font-size:0.9rem; color:var(--text-muted);">Exams often swap the symbols <span class="math">&beta;</span> and <span class="math">&gamma;</span> between domain and codomain. Click any of the 4 buttons below to see the exact cancellation layout and recipe for <span class="math-var">Q</span> and <span class="math-var">P</span> update immediately.</p>
+
+      <div class="dash-btn-row" id="cobPresetBtns">
+        <button class="dash-btn active" type="button" data-cob="std">Standard: Domain (&beta;<sub>1</sub>,&beta;<sub>2</sub>) &rarr; Codomain (&gamma;<sub>1</sub>,&gamma;<sub>2</sub>)</button>
+        <button class="dash-btn" type="button" data-cob="swapped">Swapped Labels: Domain (&gamma;<sub>1</sub>,&gamma;<sub>2</sub>) &rarr; Codomain (&beta;<sub>1</sub>,&beta;<sub>2</sub>)</button>
+        <button class="dash-btn" type="button" data-cob="sim">Similar Case (Square): Same Basis &beta; &rarr; &gamma;</button>
+        <button class="dash-btn" type="button" data-cob="custom">Generic Labels: (c &rarr; d) to (a &rarr; b)</button>
+      </div>
+
+      <div class="basis-visual-row" id="cobVisualRow">
+        <div class="basis-box">B = [T]<span class="t-scripts"><span class="t-top">&gamma;<sub>2</sub></span><span class="t-bot">&beta;<sub>2</sub></span></span></div>
+        <span class="basis-eq-op">=</span>
+        <div class="basis-box highlight-q">Q = [I]<span class="t-scripts"><span class="t-top">&gamma;<sub>2</sub></span><span class="t-bot">&gamma;<sub>1</sub></span></span></div>
+        <span class="cancel-badge cancel-g">&gamma;<sub>1</sub> cancels</span>
+        <div class="basis-box highlight-a">A = [T]<span class="t-scripts"><span class="t-top">&gamma;<sub>1</sub></span><span class="t-bot">&beta;<sub>1</sub></span></span></div>
+        <span class="cancel-badge cancel-b">&beta;<sub>1</sub> cancels</span>
+        <div class="basis-box highlight-p">P = [I]<span class="t-scripts"><span class="t-top">&beta;<sub>1</sub></span><span class="t-bot">&beta;<sub>2</sub></span></span></div>
+      </div>
+
+      <div class="dash-grid" style="margin-top:12px;">
+        <div class="dash-panel">
+          <div style="font-weight:800; color:var(--accent-secondary); margin-bottom:4px;">Recipe for Left Matrix (Q or P<sup>&minus;1</sup>)</div>
+          <div id="cobRecipeQ" style="font-size:0.93rem;">Express every vector of <strong>&gamma;<sub>1</sub></strong> (bottom) as a linear combination of <strong>&gamma;<sub>2</sub></strong> (top), then write coefficients as columns.</div>
+        </div>
+        <div class="dash-panel">
+          <div style="font-weight:800; color:var(--accent-primary); margin-bottom:4px;">Recipe for Right Matrix (P)</div>
+          <div id="cobRecipeP" style="font-size:0.93rem;">Express every vector of <strong>&beta;<sub>2</sub></strong> (bottom) as a linear combination of <strong>&beta;<sub>1</sub></strong> (top), then write coefficients as columns.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORKED EXAMPLES FOR MODULE 1 -->
+    <h3 class="subsection-title">1.5 Worked Examples — Equivalent Matrices</h3>
+    <div class="examples-block">
+
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-title">Example 1.1 — Which Matrices Are Equivalent to I<sub>2</sub>?</span>
+          <span class="example-tag">Lecture Problem</span>
+        </div>
+        <div class="example-body">
+          <p style="margin-top:0;"><strong>Problem:</strong> Identify all matrices equivalent to the <span class="math">2 &times; 2</span> identity matrix <span class="math">I<sub>2</sub> = </span><span class="mat"><span class="mat-grid mat-c2"><span>1</span><span>0</span><span>0</span><span>1</span></span></span>.</p>
+          <div class="step-list">
+            <div class="step-item"><div class="step-num">1</div><div>Check order and rank of <span class="math">I<sub>2</sub></span>: order is <span class="math">2 &times; 2</span> and <span class="math">Rank(I<sub>2</sub>) = 2</span> (full rank).</div></div>
+            <div class="step-item"><div class="step-num">2</div><div>Apply the equivalence condition: a matrix <span class="math-var">M</span> is equivalent to <span class="math">I<sub>2</sub></span> iff <span class="math-var">M</span> has order <span class="math">2 &times; 2</span> and <span class="math">Rank(M) = 2</span>.</div></div>
+            <div class="step-item"><div class="step-num">3</div><div>A <span class="math">2 &times; 2</span> matrix has full rank <span class="math">2</span> iff <span class="math">det(M) &ne; 0</span> (invertible). This includes all non-zero scalar matrices <span class="mat"><span class="mat-grid mat-c2"><span>a</span><span>0</span><span>0</span><span>a</span></span></span> (<span class="math">a &ne; 0</span>) and every other invertible <span class="math">2 &times; 2</span> matrix.</div></div>
+          </div>
+          <div class="verdict-banner verdict-pass">Answer: The set of all invertible 2 &times; 2 matrices (every 2 &times; 2 matrix with Rank = 2).</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-title">Example 1.2 — Finding Parameter x for Equivalence (+ Exam Variant)</span>
+          <span class="example-tag">Lecture Problem</span>
+        </div>
+        <div class="example-body">
+          <p style="margin-top:0;"><strong>Problem:</strong> Find all real values of <span class="math-var">x</span> such that <span class="math">A = </span><span class="mat"><span class="mat-grid mat-c3"><span>1</span><span>2</span><span>3</span><span>2</span><span>x</span><span>4</span></span></span> and <span class="math">B = </span><span class="mat"><span class="mat-grid mat-c3"><span>2</span><span>3</span><span>1</span><span>3</span><span>2</span><span>1</span></span></span> are equivalent.</p>
+          <div class="step-list">
+            <div class="step-item"><div class="step-num">1</div><div><strong>Verify same order:</strong> Both <span class="math-var">A</span> and <span class="math-var">B</span> are <span class="math">2 &times; 3</span>. Hence <span class="math">Rank &le; min(2, 3) = 2</span>.</div></div>
+            <div class="step-item"><div class="step-num">2</div><div><strong>Find Rank(B):</strong> Rows <span class="math">(2, 3, 1)</span> and <span class="math">(3, 2, 1)</span> are not scalar multiples of each other (<span class="math">2/3 &ne; 3/2</span>). Therefore, <span class="math">Rank(B) = 2</span>.</div></div>
+            <div class="step-item"><div class="step-num">3</div><div><strong>Check when Rank(A) = 2:</strong> <span class="math">Rank(A)</span> drops below <span class="math">2</span> only if Row 2 is a scalar multiple of Row 1: <span class="math">(2, x, 4) = &alpha;(1, 2, 3)</span>. Column 1 forces <span class="math">&alpha; = 2</span>, whereas Column 3 forces <span class="math">3&alpha; = 4 &rArr; &alpha; = 4/3 &ne; 2</span>. Contradiction!</div></div>
+            <div class="step-item"><div class="step-num">4</div><div><strong>Conclude:</strong> No matter what <span class="math-var">x</span> equals, the rows of <span class="math-var">A</span> remain linearly independent, so <span class="math">Rank(A) = 2</span> for all <span class="math">x &isin; &Ropf;</span>.</div></div>
+          </div>
+          <div class="verdict-banner verdict-pass">Answer: x &isin; &Ropf; (every real number makes A and B equivalent).</div>
+          <div class="special-bubble bubble-amber" style="margin-bottom:0;">
+            <span class="bubble-title">Exam Variant (Entry 4 changed to 6):</span> If <span class="math">A' = </span><span class="mat"><span class="mat-grid mat-c3"><span>1</span><span>2</span><span>3</span><span>2</span><span>x</span><span>6</span></span></span>, then Row 2 becomes <span class="math">2 &times;</span> Row 1 when <span class="math">x = 4</span>, dropping <span class="math">Rank(A')</span> to <span class="math">1</span>. So in this variant, <strong><span class="math">x &isin; &Ropf; &minus; {4}</span></strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-title">Example 1.3 — Explicitly Computing P and Q and Verifying B = QAP</span>
+          <span class="example-tag added">Added Medium Practice</span>
+        </div>
+        <div class="example-body">
+          <p style="margin-top:0;"><strong>Problem:</strong> Let <span class="math">T: &Ropf;&sup2; &rarr; &Ropf;&sup2;</span> be defined by <span class="math">T(x, y) = (x + y, 2x)</span>. Given standard bases <span class="math">&beta;<sub>1</sub> = &gamma;<sub>1</sub> = {(1,0), (0,1)}</span> and new bases <span class="math">&beta;<sub>2</sub> = {(1,1), (1,0)}</span> (domain) and <span class="math">&gamma;<sub>2</sub> = {(1,0), (1,1)}</span> (codomain), find <span class="math">A = [T]<sub>&beta;<sub>1</sub></sub><sup>&gamma;<sub>1</sub></sup></span>, <span class="math-var">P</span>, <span class="math-var">Q</span>, and <span class="math">B = QAP</span>.</p>
+          <div class="step-list">
+            <div class="step-item">
+              <div class="step-num">1</div>
+              <div><strong>Find A = [T]<sub>&beta;<sub>1</sub></sub><sup>&gamma;<sub>1</sub></sup>:</strong> <span class="math">T(1,0) = (1, 2)</span> and <span class="math">T(0,1) = (1, 0)</span> &rArr; <span class="math">A = </span><span class="mat"><span class="mat-grid mat-c2"><span>1</span><span>1</span><span>2</span><span>0</span></span></span>.</div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">2</div>
+              <div><strong>Find P (express bottom &beta;<sub>2</sub> in terms of top &beta;<sub>1</sub>):</strong>
+                <table class="align-table">
+                  <tr><td class="lhs">u<sub>1</sub> = (1, 1)</td><td class="eq-sign">=</td><td class="rhs">1(1, 0) + 1(0, 1)</td><td class="note">&rarr; Column 1 of P is (1, 1)<sup>T</sup></td></tr>
+                  <tr><td class="lhs">u<sub>2</sub> = (1, 0)</td><td class="eq-sign">=</td><td class="rhs">1(1, 0) + 0(0, 1)</td><td class="note">&rarr; Column 2 of P is (1, 0)<sup>T</sup></td></tr>
+                </table>
+                Therefore, <span class="math">P = </span><span class="mat"><span class="mat-grid mat-c2"><span>1</span><span>1</span><span>1</span><span>0</span></span></span> (invertible, <span class="math">det(P) = &minus;1</span>).
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">3</div>
+              <div><strong>Find Q (express bottom &gamma;<sub>1</sub> in terms of top &gamma;<sub>2</sub>):</strong>
+                <table class="align-table">
+                  <tr><td class="lhs">w<sub>1</sub> = (1, 0)</td><td class="eq-sign">=</td><td class="rhs">1(1, 0) + 0(1, 1)</td><td class="note">&rarr; Column 1 of Q is (1, 0)<sup>T</sup></td></tr>
+                  <tr><td class="lhs">w<sub>2</sub> = (0, 1)</td><td class="eq-sign">=</td><td class="rhs">&minus;1(1, 0) + 1(1, 1)</td><td class="note">&rarr; Column 2 of Q is (&minus;1, 1)<sup>T</sup></td></tr>
+                </table>
+                Therefore, <span class="math">Q = </span><span class="mat"><span class="mat-grid mat-c2"><span>1</span><span>&minus;1</span><span>0</span><span>1</span></span></span> (invertible, <span class="math">det(Q) = 1</span>).
+              </div>
+            </div>
+            <div class="step-item">
+              <div class="step-num">4</div>
+              <div><strong>Compute B = QAP:</strong>
+                <div class="math-display">
+                  <span>B =</span>
+                  <span class="mat"><span class="mat-grid mat-c2"><span>1</span><span>&minus;1</span><span>0</span><span>1</span></span></span>
+                  <span class="mat"><span class="mat-grid mat-c2"><span>1</span><span>1</span><span>2</span><span>0</span></span></span>
+                  <span class="mat"><span class="mat-grid mat-c2"><span>1</span><span>1</span><span>1</span><span>0</span></span></span>
+                  <span>=</span>
+                  <span class="mat"><span class="mat-grid mat-c2"><span>1</span><span>&minus;1</span><span>0</span><span>1</span></span></span>
+                  <span class="mat"><span class="mat-grid mat-c2"><span>2</span><span>1</span><span>2</span><span>2</span></span></span>
+                  <span>=</span>
+                  <span class="mat"><span class="mat-grid mat-c2"><span>0</span><span>&minus;1</span><span>2</span><span>2</span></span></span>
+                </div>
+                <em>Direct verification:</em> <span class="math">T(1,1) = (2,2) = 0(1,0) + 2(1,1)</span> and <span class="math">T(1,0) = (1,2) = &minus;1(1,0) + 2(1,1)</span>, matching columns of <span class="math-var">B</span> identically!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+<!-- ======================================================================
+       MODULE 2: SIMILAR MATRICES
+       ====================================================================== -->
+  <section id="mod2" class="section-card">
+    <div class="section-header">
+      <span class="section-badge badge-purple">Module 2</span>
+      <h2>Similar Matrices &amp; Invariant Properties</h2>
+    </div>
+
+    <div class="analogy-box">
+      <strong>Intuitive Picture:</strong> For general equivalence, you were free to use one coordinate grid for inputs and a completely different grid for outputs. Now imagine working inside a <strong>single space</strong> (such as rotating or stretching points in 2D) where both your input grid and output grid must use the <strong>exact same coordinate axes</strong>. Switching from one shared coordinate grid to another produces <strong>similar matrices</strong>—a much stricter, tighter cousin of matrix equivalence.
+    </div>
+
+    <h3 class="subsection-title">2.1 Core Definition &amp; Strict Rules</h3>
+
+    <div class="important-anim">
+      <div class="important-anim-inner">
+        <div class="important-label">&#10024; Core Definition — Square Matrices Only</div>
+        <p style="margin:0 0 8px;">Two <strong>square matrices</strong> <span class="math-var">A</span> and <span class="math-var">B</span> of the <strong>same order <span class="math">n &times; n</span></strong> are said to be <strong>similar</strong> if there exists an invertible <span class="math">n &times; n</span> matrix <span class="math-var">P</span> such that:</p>
+        <div class="math-display">
+          <span><strong>B</strong><sub>n&times;n</sub></span>
+          <span>=</span>
+          <span><strong>P</strong><sup>&minus;1</sup><sub>n&times;n</sub></span>
+          <span><strong>A</strong><sub>n&times;n</sub></span>
+          <span><strong>P</strong><sub>n&times;n</sub></span>
+        </div>
+        <p style="margin:0; font-size:0.93rem; color:var(--text-muted);">Similarity is a <strong>special case of equivalence</strong> where <span class="math">m = n</span> (square) and the left matrix is locked to <span class="math">Q = P<sup>&minus;1</sup></span>.</p>
+      </div>
+    </div>
+
+    <div class="special-bubble bubble-rose">
+      <span class="bubble-title">Non-Square Matrices Cannot Be Similar!</span> Equivalence applies to any rectangular <span class="math">m &times; n</span> matrix, whereas similarity is defined <strong>strictly for square <span class="math">n &times; n</span> matrices</strong>. Every matrix in <span class="math">B = P<sup>&minus;1</sup>AP</span> must have the exact same square order <span class="math">n &times; n</span>.
+    </div>
+
+    <h3 class="subsection-title">2.2 Relationship Between Equivalence &amp; Similarity</h3>
+
+    <!-- SVG VENN DIAGRAM: EQUIVALENCE VS SIMILARITY -->
+    <div class="diagram-box">
+      <svg viewBox="0 0 640 210" style="max-width:600px; width:100%; height:auto;" role="img" aria-label="Venn diagram showing all similar matrices are equivalent, but not all equivalent matrices are similar">
+        <rect x="12" y="10" width="616" height="190" rx="18" fill="none" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="6 4"/>
+        <text x="32" y="34" fill="var(--text-soft)" font-size="12" font-weight="700">Pairs of Matrices of Same Order</text>
+
+        <ellipse cx="320" cy="112" rx="255" ry="74" fill="var(--bubble-sky-bg)" stroke="var(--accent-primary)" stroke-width="2.5"/>
+        <text x="112" y="96" fill="var(--accent-primary)" font-size="14" font-weight="800">EQUIVALENT (B = QAP)</text>
+        <text x="112" y="116" fill="var(--text-muted)" font-size="12">Any m &times; n, same Rank</text>
+        <text x="112" y="136" fill="var(--text-muted)" font-size="11.5">e.g., I&#8322; and [[1,1],[0,1]]</text>
+
+        <ellipse cx="432" cy="114" rx="126" ry="54" fill="var(--bubble-lavender-bg)" stroke="var(--accent-secondary)" stroke-width="2.5"/>
+        <text x="432" y="102" text-anchor="middle" fill="var(--accent-secondary)" font-size="14" font-weight="800">SIMILAR</text>
+        <text x="432" y="121" text-anchor="middle" fill="var(--text-main)" font-size="12" font-weight="700">B = P&#8315;&#185;AP (n &times; n)</text>
+        <text x="432" y="139" text-anchor="middle" fill="var(--text-muted)" font-size="11">Special case: Q = P&#8315;&#185;</text>
+      </svg>
+      <div class="diagram-caption">Logical Implication: <strong>Similar &rArr; Equivalent</strong> (ALWAYS TRUE) &nbsp;|&nbsp; <strong>Equivalent &rArr; Similar</strong> (NOT ALWAYS TRUE)</div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Equivalent Matrices</th>
+            <th>Similar Matrices</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Allowed Order</strong></td>
+            <td>Any <span class="math">m &times; n</span> (rectangular or square, same order)</td>
+            <td><strong>Square <span class="math">n &times; n</span> only</strong> (same order)</td>
+          </tr>
+          <tr>
+            <td><strong>Defining Equation</strong></td>
+            <td><span class="math">B = QAP</span> (<span class="math-var">Q</span> and <span class="math-var">P</span> independent invertible matrices)</td>
+            <td><span class="math">B = P<sup>&minus;1</sup>AP</span> (<span class="math-var">Q</span> is forced to equal <span class="math">P<sup>&minus;1</sup></span>)</td>
+          </tr>
+          <tr>
+            <td><strong>Basis Meaning</strong></td>
+            <td><span class="math">T: V &rarr; W</span> with different bases for domain &amp; codomain</td>
+            <td><span class="math">T: V &rarr; V</span> using the <strong>same basis</strong> for domain &amp; codomain</td>
+          </tr>
+          <tr>
+            <td><strong>Guaranteed Equal Invariants</strong></td>
+            <td>Rank only (and same rank IS sufficient!)</td>
+            <td>Rank, Determinant, Trace (necessary, <strong>NOT sufficient!</strong>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subsection-title">2.3 Properties of Similar Matrices: Necessary vs. Sufficient</h3>
+
+    <div class="important-anim">
+      <div class="important-anim-inner">
+        <div class="important-label">&#9889; Critical Exam Rule — Necessary, NOT Sufficient!</div>
+        <p style="margin:0 0 8px;">If two <span class="math">n &times; n</span> matrices <span class="math-var">A</span> and <span class="math-var">B</span> are <strong>similar</strong>, then they <strong>MUST</strong> share all three properties:</p>
+        <ol style="margin:0 0 10px; padding-left:20px;">
+          <li><strong>Same Rank:</strong> <span class="math">Rank(A) = Rank(B)</span> (because every similar pair is also equivalent)</li>
+          <li><strong>Same Determinant:</strong> <span class="math">det(A) = det(B)</span> &nbsp;(proof: <span class="math">det(P<sup>&minus;1</sup>AP) = det(P)<sup>&minus;1</sup>det(A)det(P) = det(A)</span>)</li>
+          <li><strong>Same Trace:</strong> <span class="math">tr(A) = tr(B)</span>, where <strong>Trace</strong> = sum of main diagonal entries (<span class="math">a<sub>11</sub> + a<sub>22</sub> + &hellip; + a<sub>nn</sub></span>)</li>
+        </ol>
+        <p style="margin:0; font-weight:700; color:var(--accent-rose);">WARNING: Even if Rank, Determinant, AND Trace all match, you CANNOT conclude A and B are similar! These 3 checks can quickly DISPROVE similarity (if any one disagrees), but they can NEVER prove similarity by themselves.</p>
+      </div>
+    </div>
+
+    <div class="special-bubble bubble-mint">
+      <span class="bubble-title">Strict Similarity Sets (High-Frequency MCQ!):</span><br/>
+      &bull; What is the set of all matrices similar to <span class="math">I<sub>n</sub></span>? <strong>ONLY <span class="math">{I<sub>n</sub>}</span> itself!</strong> Proof: <span class="math">B = P<sup>&minus;1</sup>I<sub>n</sub>P = P<sup>&minus;1</sup>P = I<sub>n</sub></span>.<br/>
+      &bull; What is the set of all matrices similar to a scalar matrix <span class="math">&alpha;I<sub>n</sub></span>? <strong>ONLY <span class="math">{&alpha;I<sub>n</sub>}</span> itself!</strong> Proof: <span class="math">B = P<sup>&minus;1</sup>(&alpha;I<sub>n</sub>)P = &alpha;(P<sup>&minus;1</sup>I<sub>n</sub>P) = &alpha;I<sub>n</sub></span>.<br/>
+      <em>Contrast with Equivalence:</em> Every invertible <span class="math">2 &times; 2</span> matrix is <strong>equivalent</strong> to <span class="math">I<sub>2</sub></span>, whereas <strong>no other matrix</strong> is <strong>similar</strong> to <span class="math">I<sub>2</sub></span>!
+    </div>
+
+    <h3 class="subsection-title">2.4 Finding P for Similar Matrices of a Linear Transformation</h3>
+    <p>Consider <span class="math">T: V &rarr; V</span> (same space for domain and codomain, <span class="math">dim(V) = n</span>). Let <span class="math">&beta; = {v<sub>1</sub>, &hellip;, v<sub>n</sub>}</span> and <span class="math">&gamma; = {u<sub>1</sub>, &hellip;, u<sub>n</sub>}</span> be two ordered bases of <span class="math-var">V</span>. Define <span class="math">A = </span><span class="t-rep">[T]<span class="t-scripts"><span class="t-top">&beta;</span><span class="t-bot">&beta;</span></span></span> and <span class="math">B = </span><span class="t-rep">[T]<span class="t-scripts"><span class="t-top">&gamma;</span><span class="t-bot">&gamma;</span></span></span>.</p>
+
+    <div class="important-anim">
+      <div class="important-anim-inner">
+        <div class="important-label">&#128161; Similarity Change-of-Basis Formula</div>
+        <div class="math-display">
+          <span class="t-rep">[T]<span class="t-scripts"><span class="t-top">&gamma;</span><span class="t-bot">&gamma;</span></span></span>
+          <span>=</span>
+          <span><strong>P</strong><sup>&minus;1</sup></span>
+          <span class="t-rep">[T]<span class="t-scripts"><span class="t-top">&beta;</span><span class="t-bot">&beta;</span></span></span>
+          <span><strong>P</strong></span>
+          <span>&nbsp;&rArr;&nbsp;</span>
+          <span class="t-rep">[T]<span class="t-scripts"><span class="t-top">&gamma;</span><span class="t-bot">&gamma;</span></span></span>
+          <span>=</span>
+          <span class="t-rep">[I]<span class="t-scripts"><span class="t-top">&gamma;</span><span class="t-bot">&beta;</span></span></span>
+          <span class="t-rep">[T]<span class="t-scripts"><span class="t-top">&beta;</span><span class="t-bot">&beta;</span></span></span>
+          <span class="t-rep">[I]<span class="t-scripts"><span class="t-top">&beta;</span><span class="t-bot">&gamma;</span></span></span>
+        </div>
+        <p style="margin:4px 0 0; font-size:0.93rem;">This follows the <strong>exact same thumb rule</strong> from Module 1: to construct <span class="math">P = [I]<sub>&gamma;</sub><sup>&beta;</sup></span>, express every element of the bottom basis <span class="math">&gamma; = {u<sub>1</sub>, &hellip;, u<sub>n</sub>}</span> as a linear combination of the top basis <span class="math">&beta; = {v<sub>1</sub>, &hellip;, v<sub>n</sub>}</span> and place those coefficients into the columns of <span class="math-var">P</span>. Then <span class="math">P<sup>&minus;1</sup></span> automatically equals <span class="math">[I]<sub>&beta;</sub><sup>&gamma;</sup></span>.</p>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE DASHBOARD 2: EQUIVALENCE & SIMILARITY LAB -->
+    <div class="dashboard-card">
+      <div class="dash-header">
+        <div class="dash-title">&#128300; Interactive Dashboard 2: 2 &times; 2 Equivalence &amp; Similarity Lab</div>
+        <span class="dash-pill">Live Matrix Tester</span>
+      </div>
+      <p style="margin:0 0 12px; font-size:0.9rem; color:var(--text-muted);">Click any preset button or type your own numbers into <span class="math-var">A</span> and <span class="math-var">B</span> to test Rank, Determinant, Trace, Equivalence, and Similarity live.</p>
+
+      <div class="dash-btn-row" id="simPresetBtns">
+        <button class="dash-btn active" type="button" data-sim="counter">Lecture Counterexample (I&#8322; vs Shear)</button>
+        <button class="dash-btn" type="button" data-sim="detdiff">Lecture Det Mismatch (2I&#8322; vs [[2,1],[1,2]])</button>
+        <button class="dash-btn" type="button" data-sim="similar">Truly Similar Pair</button>
+        <button class="dash-btn" type="button" data-sim="rankdiff">Different Rank (Not Even Equivalent)</button>
+      </div>
+
+      <div class="dash-grid">
+        <div class="dash-panel">
+          <div style="font-weight:800; margin-bottom:4px;">Matrix A (2 &times; 2)</div>
+          <div class="matrix-input-grid">
+            <input type="number" step="any" id="a11" value="1" aria-label="A row 1 col 1" />
+            <input type="number" step="any" id="a12" value="0" aria-label="A row 1 col 2" />
+            <input type="number" step="any" id="a21" value="0" aria-label="A row 2 col 1" />
+            <input type="number" step="any" id="a22" value="1" aria-label="A row 2 col 2" />
+          </div>
+          <div class="stat-pills">
+            <div class="stat-pill"><span class="lbl">Rank(A)</span><span class="val" id="rankA">2</span></div>
+            <div class="stat-pill"><span class="lbl">det(A)</span><span class="val" id="detA">1</span></div>
+            <div class="stat-pill"><span class="lbl">Trace(A)</span><span class="val" id="trA">2</span></div>
+          </div>
+        </div>
+
+        <div class="dash-panel">
+          <div style="font-weight:800; margin-bottom:4px;">Matrix B (2 &times; 2)</div>
+          <div class="matrix-input-grid">
+            <input type="number" step="any" id="b11" value="1" aria-label="B row 1 col 1" />
+            <input type="number" step="any" id="b12" value="1" aria-label="B row 1 col 2" />
+            <input type="number" step="any" id="b21" value="0" aria-label="B row 2 col 1" />
+            <input type="number" step="any" id="b22" value="1" aria-label="B row 2 col 2" />
+          </div>
+          <div class="stat-pills">
+            <div class="stat-pill"><span class="lbl">Rank(B)</span><span class="val" id="rankB">2</span></div>
+            <div class="stat-pill"><span class="lbl">det(B)</span><span class="val" id="detB">1</span></div>
+            <div class="stat-pill"><span class="lbl">Trace(B)</span><span class="val" id="trB">2</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="equivVerdict" class="verdict-banner verdict-pass">Equivalence: YES — Both are 2 &times; 2 and share Rank = 2.</div>
+      <div id="simVerdict" class="verdict-banner verdict-fail">Similarity: NO — Rank, Det, and Trace all match, yet A = I&#8322; is only similar to itself (P&#8315;&#185;I&#8322;P = I&#8322; &ne; B)!</div>
+    </div>
+
+    <!-- WORKED EXAMPLES FOR MODULE 2 -->
+    <h3 class="subsection-title">2.5 Worked Examples — Similar Matrices</h3>
+    <div class="examples-block">
+
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-title">Example 2.1 — The Crucial Counterexample (Same Rank, Det &amp; Trace, Yet NOT Similar)</span>
+          <span class="example-tag">Lecture Problem</span>
+        </div>
+        <div class="example-body">
+          <p style="margin-top:0;"><strong>Problem:</strong> Test whether <span class="math">A = </span><span class="mat"><span class="mat-grid mat-c2"><span>1</span><span>0</span><span>0</span><span>1</span></span></span> and <span class="math">B = </span><span class="mat"><span class="mat-grid mat-c2"><span>1</span><span>1</span><span>0</span><span>1</span></span></span> are similar.</p>
+          <div class="step-list">
+            <div class="step-item"><div class="step-num">1</div><div><strong>Check the 3 invariants:</strong>
+              <table class="align-table">
+                <tr><td class="lhs">Rank:</td><td class="eq-sign">=</td><td class="rhs"><span class="math">Rank(A) = 2</span> and <span class="math">Rank(B) = 2</span> (Match &#10003;)</td></tr>
+                <tr><td class="lhs">Determinant:</td><td class="eq-sign">=</td><td class="rhs"><span class="math">det(A) = 1</span> and <span class="math">det(B) = 1</span> (Match &#10003;)</td></tr>
+                <tr><td class="lhs">Trace:</td><td class="eq-sign">=</td><td class="rhs"><span class="math">tr(A) = 1 + 1 = 2</span> and <span class="math">tr(B) = 1 + 1 = 2</span> (Match &#10003;)</td></tr>
+              </table>
+            </div></div>
+            <div class="step-item"><div class="step-num">2</div><div><strong>Test the definition <span class="math">B = P<sup>&minus;1</sup>AP</span> directly:</strong> Since <span class="math">A = I<sub>2</sub></span>, for <em>any</em> invertible <span class="math">2 &times; 2</span> matrix <span class="math-var">P</span>:
+              <div class="math-display">P<sup>&minus;1</sup> A P = P<sup>&minus;1</sup> I<sub>2</sub> P = P<sup>&minus;1</sup> P = I<sub>2</sub> &ne; <span class="mat"><span class="mat-grid mat-c2"><span>1</span><span>1</span><span>0</span><span>1</span></span></span> = B</div>
+            </div></div>
+          </div>
+          <div class="verdict-banner verdict-fail">Conclusion: A and B are NOT similar (even though they ARE equivalent and match in Rank, Det, and Trace).</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-title">Example 2.2 — Instant Disproof Using Determinant</span>
+          <span class="example-tag">Lecture Problem</span>
+        </div>
+        <div class="example-body">
+          <p style="margin-top:0;"><strong>Problem:</strong> Are <span class="math">A = </span><span class="mat"><span class="mat-grid mat-c2"><span>2</span><span>0</span><span>0</span><span>2</span></span></span> and <span class="math">B = </span><span class="mat"><span class="mat-grid mat-c2"><span>2</span><span>1</span><span>1</span><span>2</span></span></span> similar?</p>
+          <div class="step-list">
+            <div class="step-item"><div class="step-num">1</div><div>Compute determinants: <span class="math">det(A) = (2)(2) &minus; (0)(0) = 4</span>, whereas <span class="math">det(B) = (2)(2) &minus; (1)(1) = 3</span>.</div></div>
+            <div class="step-item"><div class="step-num">2</div><div>Since <span class="math">det(A) &ne; det(B)</span>, a necessary condition for similarity fails immediately.</div></div>
+          </div>
+          <div class="verdict-banner verdict-fail">Conclusion: A and B are NOT similar. (Bonus check: A = 2I&#8322; is a scalar matrix, so it is only similar to itself anyway!)</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-title">Example 2.3 — Interlinked 4 &times; 4 Rank &amp; Determinant Problem</span>
+          <span class="example-tag">Lecture Exam Problem</span>
+        </div>
+        <div class="example-body">
+          <p style="margin-top:0;"><strong>Problem:</strong> Let <span class="math">A<sub>4&times;4</sub></span>, <span class="math">B<sub>4&times;4</sub></span>, and <span class="math">C<sub>4&times;4</sub></span> be square matrices such that <span class="math-var">A</span> and <span class="math-var">B</span> are <strong>equivalent</strong>, and <span class="math-var">B</span> and <span class="math-var">C</span> are <strong>similar</strong>. If <span class="math-var">A</span> has exactly <strong>2 linearly independent columns</strong>, find <span class="math">det(C)</span>.</p>
+          <div class="step-list">
+            <div class="step-item"><div class="step-num">1</div><div><strong>Find Rank(A):</strong> Number of linearly independent columns equals rank &rArr; <span class="math">Rank(A) = 2</span>.</div></div>
+            <div class="step-item"><div class="step-num">2</div><div><strong>Use A ~ B (Equivalent):</strong> Equivalent matrices have equal rank &rArr; <span class="math">Rank(B) = Rank(A) = 2</span>.</div></div>
+            <div class="step-item"><div class="step-num">3</div><div><strong>Use B similar to C:</strong> Similar matrices are also equivalent &rArr; <span class="math">Rank(C) = Rank(B) = 2</span>.</div></div>
+            <div class="step-item"><div class="step-num">4</div><div><strong>Connect Rank(C) to det(C):</strong> Since <span class="math-var">C</span> is <span class="math">4 &times; 4</span>, full rank is <span class="math">4</span>. Here <span class="math">Rank(C) = 2 &lt; 4</span> (two columns are linearly dependent), so <span class="math-var">C</span> is singular.</div></div>
+          </div>
+          <div class="verdict-banner verdict-pass">Answer: det(C) = 0 (Rule for n &times; n: Rank = n &hArr; det &ne; 0; Rank &lt; n &hArr; det = 0).</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-title">Example 2.4 — Computing P and Verifying B = P<sup>&minus;1</sup>AP for a Linear Operator</span>
+          <span class="example-tag added">Added Medium Practice</span>
+        </div>
+        <div class="example-body">
+          <p style="margin-top:0;"><strong>Problem:</strong> For <span class="math">T: &Ropf;&sup2; &rarr; &Ropf;&sup2;</span> defined by <span class="math">T(x, y) = (2x + y, y)</span>, let <span class="math">&beta; = {(1,0), (0,1)}</span> and <span class="math">&gamma; = {(1,0), (1,1)}</span>. Find <span class="math">A = [T]<sub>&beta;</sub><sup>&beta;</sup></span>, the transition matrix <span class="math-var">P</span>, and <span class="math">B = [T]<sub>&gamma;</sub><sup>&gamma;</sup> = P<sup>&minus;1</sup>AP</span>.</p>
+          <div class="step-list">
+            <div class="step-item"><div class="step-num">1</div><div><strong>Compute A = [T]<sub>&beta;</sub><sup>&beta;</sup>:</strong> <span class="math">T(1,0) = (2,0)</span>, <span class="math">T(0,1) = (1,1)</span> &rArr; <span class="math">A = </span><span class="mat"><span class="mat-grid mat-c2"><span>2</span><span>1</span><span>0</span><span>1</span></span></span>.</div></div>
+            <div class="step-item"><div class="step-num">2</div><div><strong>Find P (express bottom &gamma; in terms of top &beta;):</strong> <span class="math">(1,0) = 1(1,0) + 0(0,1)</span> and <span class="math">(1,1) = 1(1,0) + 1(0,1)</span> &rArr; <span class="math">P = </span><span class="mat"><span class="mat-grid mat-c2"><span>1</span><span>1</span><span>0</span><span>1</span></span></span>, so <span class="math">P<sup>&minus;1</sup> = </span><span class="mat"><span class="mat-grid mat-c2"><span>1</span><span>&minus;1</span><span>0</span><span>1</span></span></span>.</div></div>
+            <div class="step-item"><div class="step-num">3</div><div><strong>Multiply B = P<sup>&minus;1</sup>AP:</strong>
+              <div class="math-display">
+                <span>B =</span>
+                <span class="mat"><span class="mat-grid mat-c2"><span>1</span><span>&minus;1</span><span>0</span><span>1</span></span></span>
+                <span class="mat"><span class="mat-grid mat-c2"><span>2</span><span>1</span><span>0</span><span>1</span></span></span>
+                <span class="mat"><span class="mat-grid mat-c2"><span>1</span><span>1</span><span>0</span><span>1</span></span></span>
+                <span>=</span>
+                <span class="mat"><span class="mat-grid mat-c2"><span>1</span><span>&minus;1</span><span>0</span><span>1</span></span></span>
+                <span class="mat"><span class="mat-grid mat-c2"><span>2</span><span>3</span><span>0</span><span>1</span></span></span>
+                <span>=</span>
+                <span class="mat"><span class="mat-grid mat-c2"><span>2</span><span>2</span><span>0</span><span>1</span></span></span>
+              </div>
+              Check invariants: both <span class="math-var">A</span> and <span class="math-var">B</span> share <span class="math">Rank = 2</span>, <span class="math">det = 2</span>, and <span class="math">Trace = 3</span>!
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       MODULE 3: AFFINE SUBSPACES & AFFINE TRANSFORMATIONS
+       ====================================================================== -->
+  <section id="mod3" class="section-card">
+    <div class="section-header">
+      <span class="section-badge badge-teal">Module 3</span>
+      <h2>Affine Subspaces &amp; Affine Transformations</h2>
+    </div>
+
+    <div class="analogy-box">
+      <strong>Intuitive Picture:</strong> Every vector subspace is pinned to the origin <span class="math">(0, 0)</span> like a compass needle nailed to the center of a map. Pull out that nail and slide the entire line or flat sheet <strong>parallel to itself</strong> anywhere else on the map without tilting it. That shifted copy is an <strong>affine subspace</strong>—a vector subspace lifted off the origin by adding a shift vector <span class="math-var">v</span>.
+    </div>
+
+    <h3 class="subsection-title">3.1 Motivation: Why Lines Like y = x + 1 Need Affine Subspaces</h3>
+    <p>In <span class="math">&Ropf;&sup2;</span> or <span class="math">&Ropf;&sup3;</span>, a vector subspace <strong>must contain the zero vector</strong>. Therefore, <span class="math">y = mx</span> (passing through the origin) is a vector subspace, whereas <span class="math">y = mx + c</span> with <span class="math">c &ne; 0</span> is <strong>not</strong> a vector subspace because <span class="math">(0, 0)</span> does not lie on it. Yet geometrically, <span class="math">y = mx + c</span> is simply the subspace <span class="math">y = mx</span> shifted by <span class="math">(0, c)</span>:</p>
+
+    <div class="math-display">
+      <span>{(x, y) | y = mx + c}</span>
+      <span>=</span>
+      <span>{(x, mx) + (0, c) | x &isin; &Ropf;}</span>
+      <span>=</span>
+      <span>span{(1, m)} + (0, c)</span>
+      <span>=</span>
+      <span><strong>U + v</strong></span>
+    </div>
+
+    <h3 class="subsection-title">3.2 Formal Definition, Uniqueness &amp; Dimension</h3>
+
+    <div class="important-anim">
+      <div class="important-anim-inner">
+        <div class="important-label">&#10024; Core Definitions — Affine Subspace &amp; Dimension</div>
+        <p style="margin:0 0 8px;">Let <span class="math-var">V</span> be a vector space. A subset <span class="math">L &sube; V</span> is an <strong>affine subspace</strong> of <span class="math-var">V</span> if there exist a vector <span class="math">v &isin; V</span> (the translating vector / point) and a vector subspace <span class="math">U &sube; V</span> such that:</p>
+        <div class="math-display">
+          <span><strong>L = v + U = { v + u | u &isin; U }</strong></span>
+          <span>&nbsp;&nbsp;&nbsp;|&nbsp;&nbsp;&nbsp;</span>
+          <span><strong>dim(L) = dim(U)</strong></span>
+        </div>
+        <p style="margin:0; font-size:0.93rem; color:var(--text-muted);">An affine subspace is the <strong>translation of a vector subspace <span class="math-var">U</span></strong>, and its dimension equals the dimension of <span class="math-var">U</span>.</p>
+      </div>
+    </div>
+
+    <div class="special-bubble bubble-amber">
+      <span class="bubble-title">Crucial Uniqueness Rule (Frequent MCQ!):</span> For a given affine subspace <span class="math">L = v + U</span>:<br/>
+      &bull; The underlying vector subspace <strong><span class="math-var">U</span> is ALWAYS UNIQUE</strong> (it fixes the exact direction/tilt through the origin).<br/>
+      &bull; The translating vector <strong><span class="math-var">v</span> is NOT UNIQUE</strong> (you may pick <em>any</em> point lying on <span class="math-var">L</span> as <span class="math-var">v</span>—for example, on <span class="math">y = x + 1</span>, shifting <span class="math">y = x</span> by <span class="math">(0, 1)</span>, <span class="math">(1, 2)</span>, or <span class="math">(&minus;1, 0)</span> gives the exact same line!).
+    </div>
+
+    <!-- SVG VENN DIAGRAM: VECTOR SUBSPACES INSIDE AFFINE SUBSPACES -->
+    <div class="diagram-box">
+      <svg viewBox="0 0 600 185" style="max-width:560px; width:100%; height:auto;" role="img" aria-label="Venn diagram showing every vector subspace is an affine subspace with v = 0">
+        <ellipse cx="300" cy="92" rx="265" ry="76" fill="var(--bubble-mint-bg)" stroke="var(--accent-teal)" stroke-width="2.5"/>
+        <text x="65" y="74" fill="var(--accent-teal)" font-size="14" font-weight="800">AFFINE SUBSPACES (L = v + U)</text>
+        <text x="65" y="95" fill="var(--text-muted)" font-size="12">Any point, any line, any plane</text>
+        <text x="65" y="114" fill="var(--text-muted)" font-size="11.5">Need NOT contain origin (0,0)</text>
+
+        <ellipse cx="422" cy="96" rx="122" ry="50" fill="var(--bubble-sky-bg)" stroke="var(--accent-primary)" stroke-width="2.5"/>
+        <text x="422" y="86" text-anchor="middle" fill="var(--accent-primary)" font-size="13.5" font-weight="800">VECTOR SUBSPACES</text>
+        <text x="422" y="105" text-anchor="middle" fill="var(--text-main)" font-size="12" font-weight="700">Special Case: v = 0</text>
+        <text x="422" y="122" text-anchor="middle" fill="var(--text-muted)" font-size="11">L = 0 + U = U</text>
+      </svg>
+      <div class="diagram-caption"><strong>Every Vector Subspace IS an Affine Subspace</strong> (choose translating vector <span class="math">v = 0</span>), but an affine subspace is a vector subspace only when it passes through the origin.</div>
+    </div>
+
+    <h3 class="subsection-title">3.3 Classification in &Ropf;&sup2;, &Ropf;&sup3; &amp; Linear Systems (<span class="math">Ax = 0</span> vs <span class="math">Ax = b</span>)</h3>
+
+    <div class="table-wrap">
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Space / Context</th>
+            <th>Vector Subspace (<span class="math">U</span>, contains 0)</th>
+            <th>Corresponding Affine Subspace (<span class="math">L = v + U</span>)</th>
+            <th>Dimension</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>&Ropf;&sup2;</strong></td>
+            <td>Zero subspace <span class="math">{(0,0)}</span><br/>Lines through origin (<span class="math">y = mx</span>)<br/><span class="math">&Ropf;&sup2;</span> itself</td>
+            <td>Any single point <span class="math">{(x<sub>0</sub>, y<sub>0</sub>)}</span><br/>Any straight line (<span class="math">y = mx + c</span>)<br/><span class="math">&Ropf;&sup2;</span> itself</td>
+            <td>0D<br/>1D<br/>2D</td>
+          </tr>
+          <tr>
+            <td><strong>&Ropf;&sup3;</strong></td>
+            <td>Zero subspace <span class="math">{(0,0,0)}</span><br/>Lines through origin<br/>Planes through origin<br/><span class="math">&Ropf;&sup3;</span> itself</td>
+            <td>Any point <span class="math">{(x<sub>0</sub>, y<sub>0</sub>, z<sub>0</sub>)}</span><br/>Any line in &Ropf;&sup3;<br/>Any plane in &Ropf;&sup3; (e.g., <span class="math">z = 1</span>)<br/><span class="math">&Ropf;&sup3;</span> itself</td>
+            <td>0D<br/>1D<br/>2D<br/>3D</td>
+          </tr>
+          <tr>
+            <td><strong>Linear Systems</strong></td>
+            <td><strong>Null Space</strong> of homogeneous system:<br/><span class="math">S<sub>0</sub> = {x | Ax = 0}</span></td>
+            <td><strong>Solution Space</strong> of non-homogeneous system:<br/><span class="math">S = {x | Ax = b} = x<sub>p</sub> + Null(A)</span> (if consistent)</td>
+            <td><span class="math">nullity(A)</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="special-bubble bubble-sky">
+      <span class="bubble-title">Why Solution Space of Ax = b Is Affine:</span> If <span class="math">x<sub>p</sub></span> is one particular solution (<span class="math">Ax<sub>p</sub> = b</span>) and <span class="math">u &isin; Null(A)</span> (<span class="math">Au = 0</span>), then <span class="math">A(x<sub>p</sub> + u) = Ax<sub>p</sub> + Au = b + 0 = b</span>. Thus the entire solution set is <span class="math">x<sub>p</sub> + Null(A)</span>—a direct translation of the null space!
+    </div>
+
+    <!-- INTERACTIVE DASHBOARD 3: 2D AFFINE SUBSPACE & TRANSLATION EXPLORER -->
+    <div class="dashboard-card">
+      <div class="dash-header">
+        <div class="dash-title">&#128208; Interactive Dashboard 3: 2D Affine Subspace &amp; Translation Explorer</div>
+        <span class="dash-pill">Interactive Geometry</span>
+      </div>
+      <p style="margin:0 0 12px; font-size:0.9rem; color:var(--text-muted);">Slide the slope <span class="math-var">m</span> to rotate the unique vector subspace <span class="math-var">U</span> through the origin, and adjust <span class="math">v = (v<sub>x</sub>, v<sub>y</sub>)</span> to shift <span class="math-var">U</span> into <span class="math">L = v + U</span>. Click <em>Pick Another Valid v</em> to watch <span class="math-var">v</span> jump to a new point on the exact same line while <span class="math-var">L</span> and <span class="math-var">U</span> stay fixed.</p>
+
+      <div class="dash-grid">
+        <div class="canvas-wrap">
+          <canvas id="affineCanvas" width="560" height="320"></canvas>
+        </div>
+
+        <div class="dash-panel">
+          <div class="slider-group">
+            <label for="affM"><span>Subspace Slope (m) for U: y = mx</span><span id="affMVal">1.0</span></label>
+            <input type="range" id="affM" min="-3" max="3" step="0.5" value="1" />
+          </div>
+          <div class="slider-group">
+            <label for="affVx"><span>Shift Vector x-coord (v<sub>x</sub>)</span><span id="affVxVal">0.0</span></label>
+            <input type="range" id="affVx" min="-4" max="4" step="0.5" value="0" />
+          </div>
+          <div class="slider-group">
+            <label for="affVy"><span>Shift Vector y-coord (v<sub>y</sub>)</span><span id="affVyVal">2.0</span></label>
+            <input type="range" id="affVy" min="-4" max="4" step="0.5" value="2" />
+          </div>
+
+          <div class="dash-btn-row" style="margin-top:10px; margin-bottom:10px;">
+            <button class="dash-btn" type="button" id="affAltVBtn">Pick Another Valid v on Same L</button>
+            <button class="dash-btn" type="button" id="affOriginBtn">Snap v to Origin (0, 0)</button>
+          </div>
+
+          <div style="font-size:0.9rem; display:flex; flex-direction:column; gap:6px;">
+            <div><strong>Affine Line L:</strong> <span id="affEqOut">y = 1.0x + 2.0</span></div>
+            <div><strong>Unique Subspace U:</strong> <span id="affUOut">span{(1, 1.0)} &nbsp;(dim = 1)</span></div>
+            <div><strong>Current Shift v:</strong> <span id="affVOut">(0.0, 2.0)</span></div>
+          </div>
+          <div id="affStatusOut" class="verdict-banner verdict-warn" style="margin-top:10px;">Affine Subspace ONLY (does not pass through origin).</div>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="subsection-title">3.4 Affine Transformations</h3>
+
+    <div class="important-anim">
+      <div class="important-anim-inner">
+        <div class="important-label">&#10024; Core Definition — Affine Transformation</div>
+        <p style="margin:0 0 8px;">Let <span class="math">L<sub>1</sub> = v + U</span> and <span class="math">L<sub>2</sub> = f(v) + U'</span> be two affine subspaces. A function <span class="math">f: L<sub>1</sub> &rarr; L<sub>2</sub></span> is called an <strong>affine transformation</strong> if the induced map <span class="math">T: U &rarr; U'</span> defined by:</p>
+        <div class="math-display">
+          <span><strong>T(u) = f(u + v) &minus; f(v)</strong></span>
+          <span>&nbsp;&nbsp;(for all u &isin; U)</span>
+        </div>
+        <p style="margin:0; font-size:0.93rem; color:var(--text-muted);">is a <strong>linear transformation</strong> — meaning it satisfies <span class="math">T(&alpha;u<sub>1</sub> + u<sub>2</sub>) = &alpha;T(u<sub>1</sub>) + T(u<sub>2</sub>)</span> (and in particular, <span class="math">T(0) = 0</span>).</p>
+      </div>
+    </div>
+
+    <div class="special-bubble bubble-lavender">
+      <span class="bubble-title">4-Step Checklist to Test an Affine Transformation:</span>
+      <strong>(1)</strong> Split <span class="math">L<sub>1</sub></span> into <span class="math">U<sub>1</sub> + v</span> and <span class="math">L<sub>2</sub></span> into <span class="math">U<sub>2</sub> + w</span>.
+      <strong>(2)</strong> Compute <span class="math">f(v)</span> by plugging the shift point <span class="math-var">v</span> into <span class="math-var">f</span>.
+      <strong>(3)</strong> Build <span class="math">T(u) = f(u + v) &minus; f(v)</span>.
+      <strong>(4)</strong> Test if <span class="math-var">T</span> is linear (quick filter: check <span class="math">T(0) = 0</span>, then verify homogeneity &amp; additivity).
+    </div>
+
+    <!-- WORKED EXAMPLES FOR MODULE 3 -->
+    <h3 class="subsection-title">3.5 Worked Examples — Affine Subspaces &amp; Transformations</h3>
+    <div class="examples-block">
+
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-title">Example 3.1 — Identifying U and v for Planes in &Ropf;&sup3;</span>
+          <span class="example-tag">Lecture Problem</span>
+        </div>
+        <div class="example-body">
+          <p style="margin-top:0;"><strong>Problem:</strong> Determine whether each set is a vector subspace or an affine subspace, and identify <span class="math-var">U</span> and <span class="math-var">v</span>:<br/>
+          (a) <span class="math">S<sub>1</sub> = {(x, y, 1) | x, y &isin; &Ropf;}</span> &nbsp;&nbsp; (b) <span class="math">S<sub>2</sub> = {(x, y, c) | x, y &isin; &Ropf;}</span> &nbsp;&nbsp; (c) <span class="math">S<sub>3</sub> = {(1, y, z) | y, z &isin; &Ropf;}</span></p>
+          <div class="step-list">
+            <div class="step-item"><div class="step-num">a</div><div><strong>For S<sub>1</sub>:</strong> Rewrite <span class="math">(x, y, 1) = (x, y, 0) + (0, 0, 1)</span>. Here <span class="math">U = {(x, y, 0)}</span> (the <em>xy</em>-plane, <span class="math">dim = 2</span>) and <span class="math">v = (0, 0, 1)</span>. Since <span class="math">(0,0,0) &notin; S<sub>1</sub></span>, it is a <strong>2D affine subspace</strong> (not a vector subspace).</div></div>
+            <div class="step-item"><div class="step-num">b</div><div><strong>For S<sub>2</sub>:</strong> <span class="math">(x, y, c) = (x, y, 0) + (0, 0, c)</span>. As <span class="math-var">c</span> changes, <span class="math">v = (0, 0, c)</span> shifts up/down, while the unique subspace <span class="math">U = {(x, y, 0)}</span> stays unchanged. It is a vector subspace <em>only</em> when <span class="math">c = 0</span>.</div></div>
+            <div class="step-item"><div class="step-num">c</div><div><strong>For S<sub>3</sub>:</strong> <span class="math">(1, y, z) = (1, 0, 0) + (0, y, z)</span>. Here <span class="math">U = {(0, y, z)}</span> (the <em>yz</em>-plane, <span class="math">dim = 2</span>) and <span class="math">v = (1, 0, 0)</span> &rArr; <strong>2D affine subspace</strong>.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-title">Example 3.2 — Verifying an Affine Transformation (Lecture Worked Case)</span>
+          <span class="example-tag">Lecture Problem</span>
+        </div>
+        <div class="example-body">
+          <p style="margin-top:0;"><strong>Problem:</strong> Let <span class="math">L<sub>1</sub> = {(x, 1) | x &isin; &Ropf;}</span> and <span class="math">L<sub>2</sub> = {(x, x + 1) | x &isin; &Ropf;}</span>. Check whether <span class="math">f: L<sub>1</sub> &rarr; L<sub>2</sub></span> defined by <span class="math">f(x, 1) = (x, x + 1)</span> is an affine transformation.</p>
+          <div class="step-list">
+            <div class="step-item"><div class="step-num">1</div><div><strong>Decompose L<sub>1</sub> and L<sub>2</sub>:</strong>
+              <table class="align-table">
+                <tr><td class="lhs">L<sub>1</sub>: (x, 1)</td><td class="eq-sign">=</td><td class="rhs">(x, 0) + (0, 1)</td><td class="note">U<sub>1</sub> = {(x, 0)} (x-axis), v = (0, 1)</td></tr>
+                <tr><td class="lhs">L<sub>2</sub>: (x, x + 1)</td><td class="eq-sign">=</td><td class="rhs">(x, x) + (0, 1)</td><td class="note">U<sub>2</sub> = {(x, x)} (line y = x), f(v) = (0, 1)</td></tr>
+              </table>
+            </div></div>
+            <div class="step-item"><div class="step-num">2</div><div><strong>Construct T: U<sub>1</sub> &rarr; U<sub>2</sub> using T(u) = f(u + v) &minus; f(v):</strong> Let <span class="math">u = (x, 0) &isin; U<sub>1</sub></span> and <span class="math">v = (0, 1)</span>.
+              <table class="align-table">
+                <tr><td class="lhs">T(x, 0)</td><td class="eq-sign">=</td><td class="rhs">f((x, 0) + (0, 1)) &minus; f(0, 1)</td><td class="note">Substitute u and v</td></tr>
+                <tr><td class="lhs"></td><td class="eq-sign">=</td><td class="rhs">f(x, 1) &minus; f(0, 1)</td><td class="note">Combine input coordinates</td></tr>
+                <tr><td class="lhs"></td><td class="eq-sign">=</td><td class="rhs">(x, x + 1) &minus; (0, 0 + 1)</td><td class="note">Apply rule f(x, 1) = (x, x + 1)</td></tr>
+                <tr><td class="lhs"></td><td class="eq-sign">=</td><td class="rhs">(x, x + 1) &minus; (0, 1) = <strong>(x, x)</strong></td><td class="note">Output lies cleanly in U<sub>2</sub></td></tr>
+              </table>
+            </div></div>
+            <div class="step-item"><div class="step-num">3</div><div><strong>Check linearity of T(x, 0) = (x, x):</strong>
+              <span class="math">T(&alpha;(x<sub>1</sub>, 0) + (x<sub>2</sub>, 0)) = T(&alpha;x<sub>1</sub> + x<sub>2</sub>, 0) = (&alpha;x<sub>1</sub> + x<sub>2</sub>, &alpha;x<sub>1</sub> + x<sub>2</sub>) = &alpha;(x<sub>1</sub>, x<sub>1</sub>) + (x<sub>2</sub>, x<sub>2</sub>) = &alpha;T(x<sub>1</sub>, 0) + T(x<sub>2</sub>, 0)</span>, and <span class="math">T(0, 0) = (0, 0)</span>.
+            </div></div>
+          </div>
+          <div class="verdict-banner verdict-pass">Conclusion: T is linear &rArr; f IS an affine transformation!</div>
+          <div class="special-bubble bubble-rose" style="margin-bottom:0;">
+            <span class="bubble-title">Counter-case from Lecture:</span> If <span class="math">T(u)</span> had turned out to be <span class="math">(x, x + 2)</span> or <span class="math">(x, 1)</span>, then <span class="math">T(0, 0) = (0, 2) &ne; (0, 0)</span>. Failing <span class="math">T(0) = 0</span> immediately proves <span class="math-var">T</span> is NOT linear, so <span class="math-var">f</span> is NOT affine.
+          </div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-title">Example 3.3 — Spotting a Non-Affine Map Between Affine Lines</span>
+          <span class="example-tag added">Added Medium Practice</span>
+        </div>
+        <div class="example-body">
+          <p style="margin-top:0;"><strong>Problem:</strong> Let <span class="math">L<sub>1</sub> = {(x, 2) | x &isin; &Ropf;}</span> and define <span class="math">g(x, 2) = (x&sup2; + 1, 3)</span>. Is <span class="math-var">g</span> an affine transformation?</p>
+          <div class="step-list">
+            <div class="step-item"><div class="step-num">1</div><div>Decompose <span class="math">L<sub>1</sub> = U<sub>1</sub> + v</span> with <span class="math">U<sub>1</sub> = {(x, 0)}</span> and <span class="math">v = (0, 2)</span>. Compute <span class="math">g(0, 2) = (1, 3)</span>.</div></div>
+            <div class="step-item"><div class="step-num">2</div><div>Compute induced map: <span class="math">T(x, 0) = g(x, 2) &minus; g(0, 2) = (x&sup2; + 1, 3) &minus; (1, 3) = (x&sup2;, 0)</span>.</div></div>
+            <div class="step-item"><div class="step-num">3</div><div>Test linearity: Notice <span class="math">T(0, 0) = (0, 0)</span> passes! Do NOT stop there—check scaling: <span class="math">T(2 &middot; (1, 0)) = T(2, 0) = (4, 0)</span>, whereas <span class="math">2 T(1, 0) = 2(1, 0) = (2, 0) &ne; (4, 0)</span>.</div></div>
+          </div>
+          <div class="verdict-banner verdict-fail">Conclusion: T fails scalar homogeneity &rArr; g is NOT an affine transformation.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+<!-- ======================================================================
+       MODULE 4: VECTOR LENGTH, DOT PRODUCT, INNER PRODUCTS & NORMS
+       ====================================================================== -->
+  <section id="mod4" class="section-card">
+    <div class="section-header">
+      <span class="section-badge badge-amber">Module 4</span>
+      <h2>Vector Geometry, Inner Products &amp; Norms</h2>
+    </div>
+
+    <div class="analogy-box">
+      <strong>Intuitive Picture:</strong> Up to now, vectors were arrows we could add and scale. To do real geometry—measuring <em>how long</em> an arrow is or <em>what angle</em> lies between two arrows—we need a <strong>measuring tape</strong> and a <strong>protractor</strong>. In everyday space <span class="math">&Ropf;<sup>n</sup></span>, the measuring tape is the <strong>Euclidean length (norm)</strong> and the protractor comes from the <strong>dot product</strong>. Generalizing that measuring tape gives an abstract <strong>Norm</strong>, and generalizing the dot product gives an abstract <strong>Inner Product</strong>.
+    </div>
+
+    <h3 class="subsection-title">4.1 Length (Magnitude), Dot Product &amp; Angle in &Ropf;<sup>n</sup></h3>
+
+    <div class="important-anim">
+      <div class="important-anim-inner">
+        <div class="important-label">&#10024; Core Euclidean Formulas in &Ropf;<sup>n</sup></div>
+        <p style="margin:0 0 8px;">For vectors <span class="math">u = (u<sub>1</sub>, u<sub>2</sub>, &hellip;, u<sub>n</sub>)</span> and <span class="math">v = (v<sub>1</sub>, v<sub>2</sub>, &hellip;, v<sub>n</sub>)</span> in <span class="math">&Ropf;<sup>n</sup></span>:</p>
+        <div class="math-display">
+          <span><strong>Length (Norm):</strong> &nbsp; &Vert;u&Vert; = &radic;(u<sub>1</sub>&sup2; + u<sub>2</sub>&sup2; + &hellip; + u<sub>n</sub>&sup2;)</span>
+        </div>
+        <div class="math-display">
+          <span><strong>Dot Product:</strong> &nbsp; u &middot; v = u<sub>1</sub>v<sub>1</sub> + u<sub>2</sub>v<sub>2</sub> + &hellip; + u<sub>n</sub>v<sub>n</sub> &nbsp;<em>(always a scalar!)</em></span>
+        </div>
+        <div class="math-display">
+          <span><strong>Link:</strong> &nbsp; u &middot; u = &Vert;u&Vert;&sup2; &nbsp;&hArr;&nbsp; &Vert;u&Vert; = &radic;(u &middot; u)</span>
+          <span>&nbsp;&nbsp;|&nbsp;&nbsp;</span>
+          <span><strong>Angle:</strong> &nbsp; cos &theta; = <span class="frac"><span class="num">u &middot; v</span><span class="den">&Vert;u&Vert;&thinsp;&Vert;v&Vert;</span></span></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="special-bubble bubble-sky">
+      <span class="bubble-title">Dot Product vs. Cross Product &amp; Quick Examples:</span>
+      The <strong>dot product</strong> multiplies matching coordinates and adds them to produce a single <strong>scalar number</strong> (whereas the cross product outputs a vector).<br/>
+      &bull; <strong>Length in &Ropf;&sup2; &amp; &Ropf;&sup3;:</strong> <span class="math">&Vert;(3, 4)&Vert; = &radic;(3&sup2; + 4&sup2;) = 5</span> &nbsp;|&nbsp; <span class="math">&Vert;(3, 4, &minus;2)&Vert; = &radic;(9 + 16 + 4) = &radic;29</span> &nbsp;|&nbsp; In <span class="math">&Ropf;<sup>1</sup></span>, <span class="math">&Vert;x&Vert; = &radic;(x&sup2;) = |x|</span>.<br/>
+      &bull; <strong>Dot Product in &Ropf;&sup2; &amp; &Ropf;&sup3;:</strong> <span class="math">(3, 4)&middot;(&minus;1, 2) = &minus;3 + 8 = 5</span> &nbsp;|&nbsp; <span class="math">(3, &minus;1, 2)&middot;(5, 2, &minus;2) = 15 &minus; 2 &minus; 4 = 9</span>.
+    </div>
+
+    <p><strong>Standard Angle Reference Table (Degrees &harr; Radians):</strong> Multiply degrees by <span class="math">&pi;/180</span> to convert to radians; multiply radians by <span class="math">180/&pi;</span> to convert to degrees.</p>
+    <div class="table-wrap">
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th>Angle (Degrees)</th>
+            <th>0&deg;</th>
+            <th>30&deg;</th>
+            <th>45&deg;</th>
+            <th>60&deg;</th>
+            <th>90&deg;</th>
+            <th>120&deg;</th>
+            <th>150&deg;</th>
+            <th>180&deg;</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Angle (Radians)</strong></td>
+            <td>0</td>
+            <td>&pi;/6</td>
+            <td>&pi;/4</td>
+            <td>&pi;/3</td>
+            <td>&pi;/2</td>
+            <td>2&pi;/3</td>
+            <td>5&pi;/6</td>
+            <td>&pi;</td>
+          </tr>
+          <tr>
+            <td><strong>cos &theta;</strong></td>
+            <td>1</td>
+            <td>&radic;3 / 2</td>
+            <td>1 / &radic;2</td>
+            <td>1 / 2</td>
+            <td>0</td>
+            <td>&minus;1 / 2</td>
+            <td>&minus;&radic;3 / 2</td>
+            <td>&minus;1</td>
+          </tr>
+          <tr>
+            <td><strong>sin &theta;</strong></td>
+            <td>0</td>
+            <td>1 / 2</td>
+            <td>1 / &radic;2</td>
+            <td>&radic;3 / 2</td>
+            <td>1</td>
+            <td>&radic;3 / 2</td>
+            <td>1 / 2</td>
+            <td>0</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="subsection-title">4.2 Inner Product on a Vector Space</h3>
+    <p>An <strong>inner product</strong> generalizes the dot product to any real vector space <span class="math-var">V</span>. A vector space <span class="math-var">V</span> equipped with an inner product <span class="math">&langle;&middot;, &middot;&rangle;</span> is called an <strong>Inner Product Space</strong>.</p>
+
+    <div class="important-anim">
+      <div class="important-anim-inner">
+        <div class="important-label">&#10024; The 3 Axioms of an Inner Product (&langle;&middot;, &middot;&rangle; : V &times; V &rarr; &Ropf;)</div>
+        <p style="margin:0 0 8px;">A function <span class="math">&langle;&middot;, &middot;&rangle;</span> taking two vectors from <span class="math-var">V</span> and returning a real scalar is a valid <strong>inner product</strong> iff for all <span class="math">u, v, w &isin; V</span> and <span class="math">c &isin; &Ropf;</span>:</p>
+        <div class="step-list" style="margin-bottom:0;">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div><strong>Positivity (Positive Definiteness):</strong> <span class="math">&langle;v, v&rangle; &gt; 0</span> for every <span class="math">v &ne; 0</span>, AND <span class="math">&langle;v, v&rangle; = 0 &hArr; v = 0</span>.</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div><strong>Symmetry:</strong> <span class="math">&langle;u, v&rangle; = &langle;v, u&rangle;</span> (swapping the two vectors leaves the scalar unchanged).</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div><strong>Bilinearity (Linearity in each slot):</strong><br/>
+              &bull; <em>Additivity:</em> <span class="math">&langle;u + v, w&rangle; = &langle;u, w&rangle; + &langle;v, w&rangle;</span><br/>
+              &bull; <em>Scalar Multiplication:</em> <span class="math">&langle;cu, v&rangle; = c&langle;u, v&rangle;</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="special-bubble bubble-mint">
+      <span class="bubble-title">Hierarchy Check — Dot Product vs. Inner Product:</span> Every <strong>dot product</strong> IS an inner product (the standard one on <span class="math">&Ropf;<sup>n</sup></span>), but not every inner product is the plain dot product! Weighted rules like <span class="math">&langle;x, y&rangle; = 3x<sub>1</sub>y<sub>1</sub> + 4x<sub>2</sub>y<sub>2</sub></span> are also valid inner products.
+    </div>
+
+    <h3 class="subsection-title">4.3 Norm on a Vector Space &amp; Bridge to Inner Product</h3>
+    <p>A <strong>norm</strong> <span class="math">&Vert;&middot;&Vert; : V &rarr; &Ropf;</span> takes a <em>single</em> vector <span class="math">x &isin; V</span> and returns a non-negative real number representing its size.</p>
+
+    <div class="important-anim">
+      <div class="important-anim-inner">
+        <div class="important-label">&#10024; The 3 Axioms of a Norm (&Vert;&middot;&Vert; : V &rarr; &Ropf;) &amp; Bridge Formula</div>
+        <div class="step-list" style="margin-bottom:10px;">
+          <div class="step-item">
+            <div class="step-num">1</div>
+            <div><strong>Positivity:</strong> <span class="math">&Vert;x&Vert; &gt; 0</span> for all <span class="math">x &ne; 0</span>, AND <span class="math">&Vert;x&Vert; = 0 &hArr; x = 0</span>.</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">2</div>
+            <div><strong>Triangle Inequality:</strong> <span class="math">&Vert;x + y&Vert; &le; &Vert;x&Vert; + &Vert;y&Vert;</span> for all <span class="math">x, y &isin; V</span> (an upper bound on the norm of a sum; generalizes to <span class="math">&Vert;x<sub>1</sub> + &hellip; + x<sub>n</sub>&Vert; &le; &Vert;x<sub>1</sub>&Vert; + &hellip; + &Vert;x<sub>n</sub>&Vert;</span>).</div>
+          </div>
+          <div class="step-item">
+            <div class="step-num">3</div>
+            <div><strong>Linearity / Absolute Homogeneity:</strong> <span class="math">&Vert;cx&Vert; = |c|&thinsp;&Vert;x&Vert;</span> for all <span class="math">c &isin; &Ropf;</span>, <span class="math">x &isin; V</span>.<br/>
+              <em>Example:</em> <span class="math">&Vert;&minus;6(3, 4)&Vert; = |&minus;6|&thinsp;&Vert;(3, 4)&Vert; = 6 &times; 5 = 30</span> (always non-negative!).
+            </div>
+          </div>
+        </div>
+        <div class="math-display" style="margin-bottom:0;">
+          <span><strong>Norm &harr; Inner Product Bridge:</strong></span>
+          <span>&langle;u, u&rangle; = &Vert;u&Vert;&sup2;</span>
+          <span>&nbsp;&hArr;&nbsp;</span>
+          <span><strong>&Vert;u&Vert; = &radic;&langle;u, u&rangle;</strong></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SVG DIAGRAM: TRIANGLE INEQUALITY & INNER PRODUCT BRIDGE -->
+    <div class="diagram-box">
+      <svg viewBox="0 0 640 200" style="max-width:600px; width:100%; height:auto;" role="img" aria-label="Visual diagram of Triangle Inequality and Norm-Inner Product relationship">
+        <rect x="10" y="10" width="300" height="180" rx="14" fill="var(--bg-surface)" stroke="var(--border-light)" stroke-width="1.5"/>
+        <text x="160" y="34" text-anchor="middle" fill="var(--text-main)" font-size="13" font-weight="800">Triangle Inequality: ||x + y|| &le; ||x|| + ||y||</text>
+        <defs>
+          <marker id="arrBlue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="var(--accent-primary)"/></marker>
+          <marker id="arrTeal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="var(--accent-teal)"/></marker>
+          <marker id="arrPurple" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3 z" fill="var(--accent-secondary)"/></marker>
+        </defs>
+        <line x1="48" y1="158" x2="175" y2="158" stroke="var(--accent-primary)" stroke-width="3" marker-end="url(#arrBlue)"/>
+        <text x="112" y="176" text-anchor="middle" fill="var(--accent-primary)" font-size="12" font-weight="800">x (length ||x||)</text>
+        <line x1="180" y1="158" x2="262" y2="68" stroke="var(--accent-teal)" stroke-width="3" marker-end="url(#arrTeal)"/>
+        <text x="242" y="128" fill="var(--accent-teal)" font-size="12" font-weight="800">y (||y||)</text>
+        <line x1="48" y1="158" x2="258" y2="68" stroke="var(--accent-secondary)" stroke-width="3" stroke-dasharray="6 3" marker-end="url(#arrPurple)"/>
+        <text x="128" y="96" fill="var(--accent-secondary)" font-size="12" font-weight="800">x + y (shortcut)</text>
+
+        <rect x="330" y="10" width="300" height="180" rx="14" fill="var(--bg-surface)" stroke="var(--border-light)" stroke-width="1.5"/>
+        <text x="480" y="34" text-anchor="middle" fill="var(--text-main)" font-size="13" font-weight="800">Inner Product &amp; Norm Hierarchy</text>
+        <ellipse cx="480" cy="110" rx="125" ry="58" fill="var(--bubble-amber-bg)" stroke="var(--accent-amber)" stroke-width="2"/>
+        <text x="480" y="75" text-anchor="middle" fill="var(--accent-amber)" font-size="12" font-weight="800">All Inner Products &langle;u, v&rangle;</text>
+        <ellipse cx="480" cy="122" rx="84" ry="30" fill="var(--bubble-sky-bg)" stroke="var(--accent-primary)" stroke-width="2"/>
+        <text x="480" y="119" text-anchor="middle" fill="var(--accent-primary)" font-size="12" font-weight="800">Standard Dot Product</text>
+        <text x="480" y="136" text-anchor="middle" fill="var(--text-muted)" font-size="10.5">Induces ||u|| = &radic;&langle;u, u&rangle;</text>
+      </svg>
+      <div class="diagram-caption">Left: Going directly along <span class="math">x + y</span> is never longer than walking <span class="math-var">x</span> then <span class="math-var">y</span>. Right: Standard dot product sits inside the larger family of inner products.</div>
+    </div>
+
+    <!-- INTERACTIVE DASHBOARD 4: VECTOR ANGLE, DOT PRODUCT & WEIGHTED INNER PRODUCT -->
+    <div class="dashboard-card">
+      <div class="dash-header">
+        <div class="dash-title">&#127919; Interactive Dashboard 4: Vector Geometry &amp; Weighted Inner Product Lab</div>
+        <span class="dash-pill">Live 2D Explorer</span>
+      </div>
+      <p style="margin:0 0 12px; font-size:0.9rem; color:var(--text-muted);">Click a preset or slide <span class="math">u</span>, <span class="math">v</span>, and weights <span class="math">w<sub>1</sub>, w<sub>2</sub></span> in <span class="math">&langle;u, v&rangle; = w<sub>1</sub>u<sub>1</sub>v<sub>1</sub> + w<sub>2</sub>u<sub>2</sub>v<sub>2</sub></span> to watch the vectors, angle arc, norms, and positivity check update live.</p>
+
+      <div class="dash-btn-row" id="vecPresetBtns">
+        <button class="dash-btn active" type="button" data-vec="std">Standard Dot (w&#8321;=1, w&#8322;=1)</button>
+        <button class="dash-btn" type="button" data-vec="ortho">Orthogonal 90&deg; Pair</button>
+        <button class="dash-btn" type="button" data-vec="weighted">Lecture Weighted (3x&#8321;y&#8321; + 4x&#8322;y&#8322;)</button>
+        <button class="dash-btn" type="button" data-vec="invalid">Invalid Weight (w&#8322; = &minus;1)</button>
+      </div>
+
+      <div class="dash-grid">
+        <div class="canvas-wrap">
+          <canvas id="vecCanvas" width="540" height="320"></canvas>
+        </div>
+
+        <div class="dash-panel">
+          <div class="slider-group">
+            <label for="uxSlider"><span>Vector u = (u<sub>1</sub>, u<sub>2</sub>)</span><span id="uLabel">(3, 4)</span></label>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <input type="range" id="uxSlider" min="-5" max="5" step="1" value="3" />
+              <input type="range" id="uySlider" min="-5" max="5" step="1" value="4" />
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <label for="vxSlider"><span>Vector v = (v<sub>1</sub>, v<sub>2</sub>)</span><span id="vLabel">(-1, 2)</span></label>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <input type="range" id="vxSlider" min="-5" max="5" step="1" value="-1" />
+              <input type="range" id="vySlider" min="-5" max="5" step="1" value="2" />
+            </div>
+          </div>
+
+          <div class="slider-group">
+            <label for="w1Slider"><span>Inner Product Weights (w<sub>1</sub>, w<sub>2</sub>)</span><span id="wLabel">1u&#8321;v&#8321; + 1u&#8322;v&#8322;</span></label>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+              <input type="range" id="w1Slider" min="-2" max="5" step="1" value="1" />
+              <input type="range" id="w2Slider" min="-2" max="5" step="1" value="1" />
+            </div>
+          </div>
+
+          <div class="stat-pills">
+            <div class="stat-pill"><span class="lbl">&langle;u, v&rangle;</span><span class="val" id="ipOut">5</span></div>
+            <div class="stat-pill"><span class="lbl">&Vert;u&Vert;</span><span class="val" id="normUOut">5.00</span></div>
+            <div class="stat-pill"><span class="lbl">&Vert;v&Vert;</span><span class="val" id="normVOut">2.24</span></div>
+            <div class="stat-pill"><span class="lbl">Angle &theta;</span><span class="val" id="angleOut">63.4&deg;</span></div>
+          </div>
+
+          <div id="ipValidBanner" class="verdict-banner verdict-pass" style="margin-top:10px;">Valid Inner Product! Both w&#8321; &gt; 0 and w&#8322; &gt; 0 satisfy Positivity, Symmetry, and Bilinearity.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WORKED EXAMPLES FOR MODULE 4 -->
+    <h3 class="subsection-title">4.4 Worked Examples — Dot Product, Angles, Inner Products &amp; Norms</h3>
+    <div class="examples-block">
+
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-title">Example 4.1 — Solving a Dot-Product System for a + b + c</span>
+          <span class="example-tag">Lecture Problem</span>
+        </div>
+        <div class="example-body">
+          <p style="margin-top:0;"><strong>Problem:</strong> Consider <span class="math">u = (a, b, c)</span>, <span class="math">v = (1, 2, 3)</span>, <span class="math">w = (1, 1, &minus;1)</span>, and <span class="math">s = (1, 0, 1)</span> in <span class="math">&Ropf;&sup3;</span> such that <span class="math">u&middot;v = 1</span>, <span class="math">u&middot;w = &minus;1</span>, and <span class="math">u&middot;s = 0</span>. Find the value of <span class="math">a + b + c</span>.</p>
+          <div class="step-list">
+            <div class="step-item"><div class="step-num">1</div><div><strong>Expand each dot product into an equation:</strong>
+              <table class="align-table">
+                <tr><td class="lhs">(1)&nbsp; u &middot; v = 1</td><td class="eq-sign">&rArr;</td><td class="rhs">a + 2b + 3c = 1</td></tr>
+                <tr><td class="lhs">(2)&nbsp; u &middot; w = &minus;1</td><td class="eq-sign">&rArr;</td><td class="rhs">a + b &minus; c = &minus;1</td></tr>
+                <tr><td class="lhs">(3)&nbsp; u &middot; s = 0</td><td class="eq-sign">&rArr;</td><td class="rhs">a + 0b + c = 0</td></tr>
+              </table>
+            </div></div>
+            <div class="step-item"><div class="step-num">2</div><div><strong>Add equations (1) + (2) + (3) directly (fast shortcut — no need to solve for a, b, c separately!):</strong>
+              <table class="align-table">
+                <tr><td class="lhs">LHS sum</td><td class="eq-sign">=</td><td class="rhs">(a + a + a) + (2b + b + 0) + (3c &minus; c + c) = 3a + 3b + 3c = 3(a + b + c)</td></tr>
+                <tr><td class="lhs">RHS sum</td><td class="eq-sign">=</td><td class="rhs">1 + (&minus;1) + 0 = 0</td></tr>
+                <tr><td class="lhs">Divide by 3</td><td class="eq-sign">&rArr;</td><td class="rhs"><strong>a + b + c = 0</strong></td></tr>
+              </table>
+            </div></div>
+          </div>
+          <div class="verdict-banner verdict-pass">Answer: a + b + c = 0</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-title">Example 4.2 — Finding the Angle Between Two Vectors in &Ropf;&sup3;</span>
+          <span class="example-tag">Lecture Problem</span>
+        </div>
+        <div class="example-body">
+          <p style="margin-top:0;"><strong>Problem:</strong> Find the angle <span class="math">&theta;</span> between <span class="math">u = (1, 0, 1)</span> and <span class="math">v = (0, 1, 1)</span> in <span class="math">&Ropf;&sup3;</span>.</p>
+          <div class="step-list">
+            <div class="step-item"><div class="step-num">1</div><div><strong>Dot product:</strong> <span class="math">u &middot; v = (1)(0) + (0)(1) + (1)(1) = 1</span>.</div></div>
+            <div class="step-item"><div class="step-num">2</div><div><strong>Magnitudes:</strong> <span class="math">&Vert;u&Vert; = &radic;(1&sup2; + 0&sup2; + 1&sup2;) = &radic;2</span> and <span class="math">&Vert;v&Vert; = &radic;(0&sup2; + 1&sup2; + 1&sup2;) = &radic;2</span>.</div></div>
+            <div class="step-item"><div class="step-num">3</div><div><strong>Apply cosine formula:</strong> <span class="math">cos &theta; = <span class="frac"><span class="num">1</span><span class="den">&radic;2 &times; &radic;2</span></span> = <span class="frac"><span class="num">1</span><span class="den">2</span></span> &rArr; &theta; = cos<sup>&minus;1</sup>(1/2) = <strong>60&deg; = &pi;/3 radians</strong></span>.</div></div>
+          </div>
+          <div class="verdict-banner verdict-pass">Answer: &theta; = 60&deg; (or &pi;/3 radians)</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-title">Example 4.3 — Verifying a Weighted Inner Product on &Ropf;&sup2;</span>
+          <span class="example-tag">Lecture Problem</span>
+        </div>
+        <div class="example-body">
+          <p style="margin-top:0;"><strong>Problem:</strong> Check whether <span class="math">&langle;(x<sub>1</sub>, x<sub>2</sub>), (y<sub>1</sub>, y<sub>2</sub>)&rangle; = 3x<sub>1</sub>y<sub>1</sub> + 4x<sub>2</sub>y<sub>2</sub></span> defines a valid inner product on <span class="math">&Ropf;&sup2;</span>.</p>
+          <div class="step-list">
+            <div class="step-item"><div class="step-num">1</div><div><strong>Positivity:</strong> <span class="math">&langle;x, x&rangle; = 3x<sub>1</sub>&sup2; + 4x<sub>2</sub>&sup2;</span>. Since <span class="math">x<sub>1</sub>&sup2; &ge; 0</span> and <span class="math">x<sub>2</sub>&sup2; &ge; 0</span>, we always have <span class="math">3x<sub>1</sub>&sup2; + 4x<sub>2</sub>&sup2; &ge; 0</span>. Moreover, this sum equals <span class="math">0</span> iff both <span class="math">x<sub>1</sub> = 0</span> and <span class="math">x<sub>2</sub> = 0</span> (<span class="math">x = (0, 0)</span>). <strong>Pass &#10003;</strong></div></div>
+            <div class="step-item"><div class="step-num">2</div><div><strong>Symmetry:</strong> <span class="math">&langle;x, y&rangle; = 3x<sub>1</sub>y<sub>1</sub> + 4x<sub>2</sub>y<sub>2</sub> = 3y<sub>1</sub>x<sub>1</sub> + 4y<sub>2</sub>x<sub>2</sub> = &langle;y, x&rangle;</span> (real multiplication is commutative). <strong>Pass &#10003;</strong></div></div>
+            <div class="step-item"><div class="step-num">3</div><div><strong>Bilinearity — Additivity:</strong> Let <span class="math">u = (x<sub>1</sub>, x<sub>2</sub>)</span>, <span class="math">v = (y<sub>1</sub>, y<sub>2</sub>)</span>, <span class="math">w = (w<sub>1</sub>, w<sub>2</sub>)</span>.
+              <table class="align-table">
+                <tr><td class="lhs">&langle;u + v, w&rangle;</td><td class="eq-sign">=</td><td class="rhs">3(x<sub>1</sub> + y<sub>1</sub>)w<sub>1</sub> + 4(x<sub>2</sub> + y<sub>2</sub>)w<sub>2</sub></td></tr>
+                <tr><td class="lhs"></td><td class="eq-sign">=</td><td class="rhs">(3x<sub>1</sub>w<sub>1</sub> + 4x<sub>2</sub>w<sub>2</sub>) + (3y<sub>1</sub>w<sub>1</sub> + 4y<sub>2</sub>w<sub>2</sub>) = &langle;u, w&rangle; + &langle;v, w&rangle; &nbsp;<strong>Pass &#10003;</strong></td></tr>
+              </table>
+            </div></div>
+            <div class="step-item"><div class="step-num">4</div><div><strong>Bilinearity — Scalar Multiplication:</strong>
+              <span class="math">&langle;cu, v&rangle; = 3(cx<sub>1</sub>)y<sub>1</sub> + 4(cx<sub>2</sub>)y<sub>2</sub> = c(3x<sub>1</sub>y<sub>1</sub> + 4x<sub>2</sub>y<sub>2</sub>) = c&langle;u, v&rangle;</span>. <strong>Pass &#10003;</strong>
+            </div></div>
+          </div>
+          <div class="verdict-banner verdict-pass">Conclusion: All 3 axioms hold &rArr; &langle;x, y&rangle; = 3x&#8321;y&#8321; + 4x&#8322;y&#8322; IS a valid inner product on &Ropf;&sup2;.</div>
+        </div>
+      </div>
+
+      <div class="example-card">
+        <div class="example-header">
+          <span class="example-title">Example 4.4 — Disproving a Candidate Norm on &Ropf;&sup3; (Two Failures!)</span>
+          <span class="example-tag">Lecture Problem</span>
+        </div>
+        <div class="example-body">
+          <p style="margin-top:0;"><strong>Problem:</strong> Check whether <span class="math">&Vert;(x, y, z)&Vert; = |x + 1| + |y + 1| + |z + 1|</span> is a valid norm on <span class="math">&Ropf;&sup3;</span>. Also test whether the Triangle Inequality holds.</p>
+          <div class="step-list">
+            <div class="step-item"><div class="step-num">1</div><div><strong>Test Positivity (&Vert;v&Vert; = 0 &hArr; v = 0):</strong> Although <span class="math">&Vert;(x, y, z)&Vert; &ge; 0</span> holds, test the <strong>non-zero</strong> vector <span class="math">v = (&minus;1, &minus;1, &minus;1) &ne; (0, 0, 0)</span>:
+              <div class="math-display">&Vert;(&minus;1, &minus;1, &minus;1)&Vert; = |&minus;1 + 1| + |&minus;1 + 1| + |&minus;1 + 1| = 0 + 0 + 0 = 0</div>
+              A non-zero vector produces norm <span class="math">0</span> (and <span class="math">&Vert;(0, 0, 0)&Vert; = 3 &ne; 0</span>). <strong>Positivity FAILS &#10007;</strong>
+            </div></div>
+            <div class="step-item"><div class="step-num">2</div><div><strong>Test Triangle Inequality (<span class="math">&Vert;u + v&Vert; &le; &Vert;u&Vert; + &Vert;v&Vert;</span>) via counterexample:</strong> Pick <span class="math">u = (&minus;1, &minus;1, &minus;1)</span> and <span class="math">v = (&minus;2, &minus;1, &minus;1)</span>.
+              <table class="align-table">
+                <tr><td class="lhs">LHS = &Vert;u + v&Vert;</td><td class="eq-sign">=</td><td class="rhs">&Vert;(&minus;3, &minus;2, &minus;2)&Vert; = |1 &minus; 3| + |1 &minus; 2| + |1 &minus; 2| = 2 + 1 + 1 = <strong>4</strong></td></tr>
+                <tr><td class="lhs">RHS = &Vert;u&Vert; + &Vert;v&Vert;</td><td class="eq-sign">=</td><td class="rhs">(|0| + |0| + |0|) + (|&minus;1| + |0| + |0|) = 0 + 1 = <strong>1</strong></td></tr>
+                <tr><td class="lhs">Compare</td><td class="eq-sign">&rArr;</td><td class="rhs"><strong>4 &le; 1 is FALSE!</strong> &nbsp;<strong>Triangle Inequality FAILS &#10007;</strong></td></tr>
+              </table>
+            </div></div>
+          </div>
+          <div class="verdict-banner verdict-fail">Conclusion: NOT a valid norm (fails both Positivity and Triangle Inequality).</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       SEPARATE MASTER FORMULA & NOTATION BREAKDOWN
+       ====================================================================== -->
+  <section id="formulas" class="section-card">
+    <div class="section-header">
+      <span class="section-badge">Reference</span>
+      <h2>Master Formula Sheet &amp; Notation Guide</h2>
+    </div>
+    <p style="margin-top:0; color:var(--text-muted);">Every core Week 7 formula gathered in one reference grid with exact symbol meanings.</p>
+
+    <div class="formula-grid">
+      <div class="formula-card">
+        <div style="font-weight:800; color:var(--accent-primary);">1. Matrix Equivalence</div>
+        <div class="math-display" style="margin:8px 0;">B = Q A P &nbsp;&hArr;&nbsp; Rank(A) = Rank(B)</div>
+        <div style="font-size:0.86rem; color:var(--text-muted);"><strong>A, B:</strong> same-order <span class="math">m &times; n</span> matrices &middot; <strong>Q:</strong> invertible <span class="math">m &times; m</span> &middot; <strong>P:</strong> invertible <span class="math">n &times; n</span>.</div>
+      </div>
+
+      <div class="formula-card">
+        <div style="font-weight:800; color:var(--accent-primary);">2. General Change of Basis</div>
+        <div class="math-display" style="margin:8px 0;">[T]<sub>&beta;&#8322;</sub><sup>&gamma;&#8322;</sup> = [I]<sub>&gamma;&#8321;</sub><sup>&gamma;&#8322;</sup> [T]<sub>&beta;&#8321;</sub><sup>&gamma;&#8321;</sup> [I]<sub>&beta;&#8322;</sub><sup>&beta;&#8321;</sup></div>
+        <div style="font-size:0.86rem; color:var(--text-muted);"><strong>Bottom script:</strong> domain basis &middot; <strong>Top script:</strong> codomain basis &middot; Express bottom in terms of top for columns.</div>
+      </div>
+
+      <div class="formula-card">
+        <div style="font-weight:800; color:var(--accent-secondary);">3. Matrix Similarity</div>
+        <div class="math-display" style="margin:8px 0;">B = P<sup>&minus;1</sup> A P &nbsp;(Square n &times; n only)</div>
+        <div style="font-size:0.86rem; color:var(--text-muted);"><strong>A, B, P:</strong> all <span class="math">n &times; n</span>; <strong>P</strong> invertible. Necessary invariants: equal Rank, <span class="math">det</span>, and <span class="math">Trace = &Sigma; a<sub>ii</sub></span>.</div>
+      </div>
+
+      <div class="formula-card">
+        <div style="font-weight:800; color:var(--accent-secondary);">4. Similarity Change of Basis</div>
+        <div class="math-display" style="margin:8px 0;">[T]<sub>&gamma;</sub><sup>&gamma;</sup> = P<sup>&minus;1</sup> [T]<sub>&beta;</sub><sup>&beta;</sup> P</div>
+        <div style="font-size:0.86rem; color:var(--text-muted);"><strong>T: V &rarr; V</strong>; <strong>P = [I]<sub>&gamma;</sub><sup>&beta;</sup></strong> built by expressing each vector of <span class="math">&gamma;</span> as a linear combination of <span class="math">&beta;</span>.</div>
+      </div>
+
+      <div class="formula-card">
+        <div style="font-weight:800; color:var(--accent-teal);">5. Affine Subspace &amp; Dimension</div>
+        <div class="math-display" style="margin:8px 0;">L = v + U = {v + u | u &isin; U}, &nbsp; dim(L) = dim(U)</div>
+        <div style="font-size:0.86rem; color:var(--text-muted);"><strong>U:</strong> unique vector subspace &middot; <strong>v:</strong> any translating vector in <span class="math-var">L</span> (not unique).</div>
+      </div>
+
+      <div class="formula-card">
+        <div style="font-weight:800; color:var(--accent-teal);">6. Affine Transformation Test</div>
+        <div class="math-display" style="margin:8px 0;">T(u) = f(u + v) &minus; f(v)</div>
+        <div style="font-size:0.86rem; color:var(--text-muted);"><strong>f: L<sub>1</sub> &rarr; L<sub>2</sub></strong> is affine iff induced map <strong>T: U &rarr; U'</strong> is a linear transformation.</div>
+      </div>
+
+      <div class="formula-card">
+        <div style="font-weight:800; color:var(--accent-amber);">7. Euclidean Length, Dot &amp; Angle</div>
+        <div class="math-display" style="margin:8px 0;">u&middot;v = &Sigma; u<sub>i</sub>v<sub>i</sub>, &nbsp; &Vert;u&Vert; = &radic;(u&middot;u), &nbsp; cos&theta; = (u&middot;v)/(&Vert;u&Vert;&Vert;v&Vert;)</div>
+        <div style="font-size:0.86rem; color:var(--text-muted);"><strong>u, v &isin; &Ropf;<sup>n</sup></strong> &middot; <strong>&theta; &isin; [0, &pi;]</strong> angle between <span class="math">u</span> and <span class="math">v</span>.</div>
+      </div>
+
+      <div class="formula-card">
+        <div style="font-weight:800; color:var(--accent-amber);">8. Inner Product &amp; Norm Bridge</div>
+        <div class="math-display" style="margin:8px 0;">&langle;u, u&rangle; = &Vert;u&Vert;&sup2; &nbsp;&hArr;&nbsp; &Vert;u&Vert; = &radic;&langle;u, u&rangle;</div>
+        <div style="font-size:0.86rem; color:var(--text-muted);"><strong>&langle;&middot;,&middot;&rangle;: V&times;V&rarr;&Ropf;</strong> (Positivity, Symmetry, Bilinearity) &middot; <strong>&Vert;&middot;&Vert;: V&rarr;&Ropf;</strong> (Positivity, Triangle Ineq., <span class="math">&Vert;cx&Vert;=|c|&Vert;x&Vert;</span>).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       COMMON STUDENT MISTAKES & QUICK SOLUTIONS
+       ====================================================================== -->
+  <section id="mistakes" class="section-card">
+    <div class="section-header">
+      <span class="section-badge badge-rose">Exam Traps</span>
+      <h2>Common Student Mistakes &amp; Quick Fixes</h2>
+    </div>
+
+    <div class="mistake-grid">
+      <div class="mistake-card">
+        <div class="mistake-wrong">&#10007; Mistake 1 (Equivalence): Calling a 2&times;3 and a 2&times;4 matrix equivalent just because both have Rank = 2.</div>
+        <div class="mistake-fix">&#10003; Quick Fix: Always verify <em>same order first</em>! Equivalence requires both same dimensions (<span class="math">m &times; n</span>) AND same rank.</div>
+      </div>
+
+      <div class="mistake-card">
+        <div class="mistake-wrong">&#10007; Mistake 2 (Change of Basis): Blindly memorizing "&beta;<sub>2</sub> in terms of &beta;<sub>1</sub>" when an exam swaps basis names or placing coefficients in rows.</div>
+        <div class="mistake-fix">&#10003; Quick Fix: Apply the adjacent-cancellation thumb rule (<span class="math">[I]<sub>&gamma;1</sub><sup>&gamma;2</sup>[T]<sub>&beta;1</sub><sup>&gamma;1</sup>[I]<sub>&beta;2</sub><sup>&beta;1</sup></span>), and always write bottom-basis coefficients down <em>columns</em>.</div>
+      </div>
+
+      <div class="mistake-card">
+        <div class="mistake-wrong">&#10007; Mistake 3 (Similarity): Concluding A and B are similar because Rank, Determinant, and Trace all match.</div>
+        <div class="mistake-fix">&#10003; Quick Fix: Matching Rank, Det, and Trace is <em>necessary, NOT sufficient</em>! Remember the counterexample <span class="math">I<sub>2</sub></span> vs. <span class="math">[[1,1],[0,1]]</span>.</div>
+      </div>
+
+      <div class="mistake-card">
+        <div class="mistake-wrong">&#10007; Mistake 4 (Identity/Scalar Classes): Thinking every invertible 2&times;2 matrix is similar to I<sub>2</sub>.</div>
+        <div class="mistake-fix">&#10003; Quick Fix: All invertible 2&times;2 matrices are <em>equivalent</em> to <span class="math">I<sub>2</sub></span>, whereas <em>only</em> <span class="math">I<sub>2</sub></span> itself is <em>similar</em> to <span class="math">I<sub>2</sub></span> (same for <span class="math">&alpha;I</span>).</div>
+      </div>
+
+      <div class="mistake-card">
+        <div class="mistake-wrong">&#10007; Mistake 5 (Affine Uniqueness): Saying the shift vector v is unique, or forgetting that vector subspaces are also affine subspaces.</div>
+        <div class="mistake-fix">&#10003; Quick Fix: <strong>U is unique; v is NOT unique.</strong> Every vector subspace IS an affine subspace with <span class="math">v = 0</span>.</div>
+      </div>
+
+      <div class="mistake-card">
+        <div class="mistake-wrong">&#10007; Mistake 6 (Affine Maps): Checking only T(0) = 0 and declaring f affine without checking additivity/homogeneity.</div>
+        <div class="mistake-fix">&#10003; Quick Fix: <span class="math">T(0) = 0</span> is only a quick rejection filter; to prove affinity, confirm <span class="math">T(&alpha;u<sub>1</sub> + u<sub>2</sub>) = &alpha;T(u<sub>1</sub>) + T(u<sub>2</sub>)</span>.</div>
+      </div>
+
+      <div class="mistake-card">
+        <div class="mistake-wrong">&#10007; Mistake 7 (Norm Positivity &amp; Scaling): Only checking &Vert;x&Vert; &ge; 0 (ignoring &Vert;x&Vert; = 0 &hArr; x = 0), or writing &Vert;&minus;3x&Vert; = &minus;3&Vert;x&Vert;.</div>
+        <div class="mistake-fix">&#10003; Quick Fix: Always test whether any <em>non-zero</em> vector yields norm 0 (e.g., <span class="math">(&minus;1,&minus;1,&minus;1)</span> in <span class="math">|x+1|+|y+1|+|z+1|</span>), and always keep absolute value bars: <span class="math">&Vert;cx&Vert; = |c|&Vert;x&Vert;</span>.</div>
+      </div>
+
+      <div class="mistake-card">
+        <div class="mistake-wrong">&#10007; Mistake 8 (Angles): Leaving cos &theta; = 1/2 as the final answer or confusing degrees with radians.</div>
+        <div class="mistake-fix">&#10003; Quick Fix: Apply <span class="math">cos<sup>&minus;1</sup></span> to find <span class="math">&theta;</span>, and check whether the question asks for degrees (<span class="math">60&deg;</span>) or radians (<span class="math">&pi;/3</span>).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       GLOSSARY
+       ====================================================================== -->
+  <section id="glossary" class="section-card">
+    <div class="section-header">
+      <span class="section-badge badge-purple">Vocabulary</span>
+      <h2>Week 7 Glossary</h2>
+    </div>
+
+    <div class="glossary-grid">
+      <div class="glossary-item">
+        <div class="glossary-term">Equivalent Matrices</div>
+        <div>Two same-order <span class="math">m &times; n</span> matrices linked by <span class="math">B = QAP</span> (invertible <span class="math">Q, P</span>), or equivalently having the same rank.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Equivalence Relation</div>
+        <div>A relation on a set that is simultaneously reflexive, symmetric, and transitive.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Similar Matrices</div>
+        <div>Two square <span class="math">n &times; n</span> matrices linked by <span class="math">B = P<sup>&minus;1</sup>AP</span> for some invertible <span class="math">n &times; n</span> matrix <span class="math-var">P</span>.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Trace of a Matrix</div>
+        <div>The sum of all entries along the main diagonal of a square matrix (<span class="math">tr(A) = &Sigma; a<sub>ii</sub></span>).</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Scalar Matrix</div>
+        <div>A diagonal square matrix of the form <span class="math">&alpha;I<sub>n</sub></span> whose main diagonal entries all equal the same scalar <span class="math">&alpha;</span>.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Affine Subspace</div>
+        <div>A translated vector subspace <span class="math">L = v + U</span> where <span class="math-var">U</span> is a unique vector subspace and <span class="math-var">v</span> is any shift vector in <span class="math-var">L</span>.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Dimension of an Affine Subspace</div>
+        <div>Equal to the dimension of its underlying unique vector subspace: <span class="math">dim(v + U) = dim(U)</span>.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Affine Transformation</div>
+        <div>A map <span class="math">f: v + U &rarr; f(v) + U'</span> whose induced direction map <span class="math">T(u) = f(u + v) &minus; f(v)</span> is linear.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Dot Product</div>
+        <div>The standard scalar product in <span class="math">&Ropf;<sup>n</sup></span> formed by summing products of matching coordinates: <span class="math">&Sigma; u<sub>i</sub>v<sub>i</sub></span>.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Inner Product Space</div>
+        <div>A vector space equipped with a function <span class="math">&langle;&middot;,&middot;&rangle; : V &times; V &rarr; &Ropf;</span> satisfying Positivity, Symmetry, and Bilinearity.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Norm</div>
+        <div>A vector-length function <span class="math">&Vert;&middot;&Vert; : V &rarr; &Ropf;</span> satisfying Positivity, the Triangle Inequality, and Absolute Homogeneity.</div>
+      </div>
+      <div class="glossary-item">
+        <div class="glossary-term">Triangle Inequality</div>
+        <div>The rule <span class="math">&Vert;x + y&Vert; &le; &Vert;x&Vert; + &Vert;y&Vert;</span> guaranteeing that the length of a vector sum never exceeds the sum of individual lengths.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       QUICK & SHORT REVISION SHEET
+       ====================================================================== -->
+  <section id="revision" class="section-card">
+    <div class="section-header">
+      <span class="section-badge badge-green">60-Second Recap</span>
+      <h2>Quick &amp; Short Exam Revision</h2>
+    </div>
+
+    <div class="revision-grid">
+      <div class="revision-card">
+        <strong>1. Equivalent Matrices</strong><br/>
+        &bull; <span class="math">B = QAP</span> (same <span class="math">m &times; n</span> order).<br/>
+        &bull; <strong>IFF test:</strong> Same order + Same Rank.<br/>
+        &bull; Is an Equivalence Relation (R, S, T).<br/>
+        &bull; Change-of-basis: domain bottom, codomain top; cancel adjacent bases.
+      </div>
+      <div class="revision-card">
+        <strong>2. Similar Matrices</strong><br/>
+        &bull; <span class="math">B = P<sup>&minus;1</sup>AP</span> (<strong>square <span class="math">n &times; n</span> only</strong>).<br/>
+        &bull; Similar &rArr; Equivalent (converse false).<br/>
+        &bull; Same Rank, Det, Trace = <strong>necessary, NOT sufficient</strong>.<br/>
+        &bull; Only <span class="math">I<sub>n</sub></span> is similar to <span class="math">I<sub>n</sub></span>; only <span class="math">&alpha;I</span> to <span class="math">&alpha;I</span>.
+      </div>
+      <div class="revision-card">
+        <strong>3. Affine Spaces &amp; Maps</strong><br/>
+        &bull; <span class="math">L = v + U</span>: <strong>U unique, v NOT unique</strong>.<br/>
+        &bull; Every vector subspace is affine (<span class="math">v = 0</span>).<br/>
+        &bull; <span class="math">dim(L) = dim(U)</span>; <span class="math">Ax = b</span> solution space is affine.<br/>
+        &bull; Affine map iff <span class="math">T(u) = f(u+v) &minus; f(v)</span> is linear.
+      </div>
+      <div class="revision-card">
+        <strong>4. Inner Products &amp; Norms</strong><br/>
+        &bull; <span class="math">&Vert;u&Vert; = &radic;(u&middot;u)</span>, <span class="math">cos&theta; = (u&middot;v)/(&Vert;u&Vert;&Vert;v&Vert;)</span>.<br/>
+        &bull; Inner Product: Positivity, Symmetry, Bilinearity.<br/>
+        &bull; Norm: Positivity, Triangle Ineq., <span class="math">&Vert;cx&Vert;=|c|&Vert;x&Vert;</span>.<br/>
+        &bull; Bridge: <span class="math">&Vert;u&Vert; = &radic;&langle;u, u&rangle;</span>.
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer-bar">
+  Maths-2 &middot; Week 7 Complete Interactive Study Notes &middot; Designed for Full-Width End-to-End Learning
+</footer>
+
+</div><!-- /#m2w7App -->
+
+<!-- ========================================================================
+     REBUILT ISOLATED JAVASCRIPT ENGINE (GOOGLE SITES SAFE)
+     ======================================================================== -->
+<script>
+(function () {
+  "use strict";
+
+  function initM2W7() {
+    var rootEl = document.documentElement;
+    var appEl = document.getElementById("m2w7App");
+    if (!appEl) return;
+
+    var redrawCallbacks = [];
+
+    function getThemePalette() {
+      var dark = appEl.getAttribute("data-theme") === "dark";
+      return dark ? {
+        bg: "#0f172a",
+        grid: "#1e293b",
+        axis: "#94a3b8",
+        text: "#edf2f7",
+        muted: "#94a3b8",
+        primary: "#60a5fa",
+        teal: "#2dd4bf",
+        rose: "#fb7185",
+        amber: "#fbbf24",
+        legendBg: "rgba(15, 23, 42, 0.86)",
+        legendBorder: "#334155"
+      } : {
+        bg: "#fbfdff",
+        grid: "#e2e8f0",
+        axis: "#64748b",
+        text: "#182230",
+        muted: "#64748b",
+        primary: "#2563eb",
+        teal: "#0d9488",
+        rose: "#e11d48",
+        amber: "#d97706",
+        legendBg: "rgba(255, 255, 255, 0.90)",
+        legendBorder: "#cbd5e1"
+      };
+    }
+
+    function fmtNum(n) {
+      if (Math.abs(n) < 1e-9) return "0";
+      return Number.isInteger(n) ? String(n) : n.toFixed(2);
+    }
+
+    function drawArrow(ctx, x1, y1, x2, y2, color, width) {
+      var head = 9;
+      var angle = Math.atan2(y2 - y1, x2 - x1);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = width || 2.8;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(x2, y2);
+      ctx.lineTo(x2 - head * Math.cos(angle - Math.PI / 6), y2 - head * Math.sin(angle - Math.PI / 6));
+      ctx.lineTo(x2 - head * Math.cos(angle + Math.PI / 6), y2 - head * Math.sin(angle + Math.PI / 6));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawCoordGrid(ctx, w, h, cx, cy, scale, pal) {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      ctx.strokeStyle = pal.grid;
+      ctx.lineWidth = 1;
+      for (var gx = -12; gx <= 12; gx++) {
+        var xPos = cx + gx * scale;
+        if (xPos >= 0 && xPos <= w) {
+          ctx.beginPath();
+          ctx.moveTo(xPos, 0);
+          ctx.lineTo(xPos, h);
+          ctx.stroke();
+        }
+      }
+      for (var gy = -8; gy <= 8; gy++) {
+        var yPos = cy - gy * scale;
+        if (yPos >= 0 && yPos <= h) {
+          ctx.beginPath();
+          ctx.moveTo(0, yPos);
+          ctx.lineTo(w, yPos);
+          ctx.stroke();
+        }
+      }
+
+      // Main X and Y axes
+      ctx.strokeStyle = pal.axis;
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(0, cy); ctx.lineTo(w, cy);
+      ctx.moveTo(cx, 0); ctx.lineTo(cx, h);
+      ctx.stroke();
+
+      // Axis ticks & numbers
+      ctx.fillStyle = pal.muted;
+      ctx.font = "11px sans-serif";
+      ctx.textAlign = "center";
+      for (var tx = -8; tx <= 8; tx += 2) {
+        if (tx === 0) continue;
+        var px = cx + tx * scale;
+        if (px > 18 && px < w - 18) ctx.fillText(String(tx), px, cy + 14);
+      }
+      ctx.textAlign = "right";
+      for (var ty = -4; ty <= 4; ty += 2) {
+        if (ty === 0) continue;
+        var py = cy - ty * scale;
+        if (py > 16 && py < h - 10) ctx.fillText(String(ty), cx - 6, py + 4);
+      }
+      ctx.textAlign = "left";
+      ctx.fillText("x", w - 14, cy - 6);
+      ctx.fillText("y", cx + 6, 14);
+    }
+
+    /* --------------------------------------------------------------------
+       MODULE A: DARK MODE SWITCH & SCROLL PROGRESS BAR
+       -------------------------------------------------------------------- */
+    try {
+      var themeToggle = document.getElementById("themeToggle");
+      var themeIcon = document.getElementById("themeIcon");
+      var themeLabel = document.getElementById("themeLabel");
+      var progressBar = document.getElementById("progressBar");
+
+      function applyTheme(mode) {
+        var safeMode = mode === "dark" ? "dark" : "light";
+        rootEl.setAttribute("data-theme", safeMode);
+        document.body.setAttribute("data-theme", safeMode);
+        appEl.setAttribute("data-theme", safeMode);
+        if (themeIcon) themeIcon.textContent = safeMode === "dark" ? "\uD83C\uDF19" : "\u2600\uFE0F";
+        if (themeLabel) themeLabel.textContent = safeMode === "dark" ? "Dark" : "Light";
+        try { localStorage.setItem("m2w7_theme", safeMode); } catch (err) {}
+        for (var i = 0; i < redrawCallbacks.length; i++) {
+          try { redrawCallbacks[i](); } catch (err2) {}
+        }
+      }
+
+      if (themeToggle) {
+        themeToggle.addEventListener("click", function () {
+          var current = appEl.getAttribute("data-theme");
+          applyTheme(current === "dark" ? "light" : "dark");
+        });
+      }
+
+      var initialTheme = "light";
+      try {
+        var stored = localStorage.getItem("m2w7_theme");
+        if (stored === "dark" || stored === "light") initialTheme = stored;
+      } catch (err) {}
+      applyTheme(initialTheme);
+
+      if (progressBar) {
+        window.addEventListener("scroll", function () {
+          var scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+          var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+          var pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          progressBar.style.width = pct.toFixed(1) + "%";
+        }, { passive: true });
+      }
+    } catch (e) {}
+
+    /* --------------------------------------------------------------------
+       MODULE B: DASHBOARD 1 — CHANGE-OF-BASIS THUMB RULE VISUALIZER
+       -------------------------------------------------------------------- */
+    try {
+      var cobScenarios = {
+        std: {
+          targetTop: "&gamma;<sub>2</sub>", targetBot: "&beta;<sub>2</sub>",
+          aTop: "&gamma;<sub>1</sub>", aBot: "&beta;<sub>1</sub>",
+          leftName: "Q", rightName: "P",
+          recipeQ: "Express every vector of <strong>&gamma;<sub>1</sub></strong> (bottom) as a linear combination of <strong>&gamma;<sub>2</sub></strong> (top), and write coefficients as columns.",
+          recipeP: "Express every vector of <strong>&beta;<sub>2</sub></strong> (bottom) as a linear combination of <strong>&beta;<sub>1</sub></strong> (top), and write coefficients as columns."
+        },
+        swapped: {
+          targetTop: "&beta;<sub>2</sub>", targetBot: "&gamma;<sub>2</sub>",
+          aTop: "&beta;<sub>1</sub>", aBot: "&gamma;<sub>1</sub>",
+          leftName: "Q", rightName: "P",
+          recipeQ: "Labels swapped! Still follow the rule: express <strong>&beta;<sub>1</sub></strong> (bottom of Q) in terms of <strong>&beta;<sub>2</sub></strong> (top of Q).",
+          recipeP: "Express <strong>&gamma;<sub>2</sub></strong> (bottom of P) in terms of <strong>&gamma;<sub>1</sub></strong> (top of P). Zero blind memorization needed!"
+        },
+        sim: {
+          targetTop: "&gamma;", targetBot: "&gamma;",
+          aTop: "&beta;", aBot: "&beta;",
+          leftName: "P<sup>&minus;1</sup>", rightName: "P",
+          recipeQ: "Left matrix is <strong>P<sup>&minus;1</sup> = [I]<sub>&beta;</sub><sup>&gamma;</sup></strong> (express &beta; in terms of &gamma;, or simply compute the inverse of P!).",
+          recipeP: "Right matrix is <strong>P = [I]<sub>&gamma;</sub><sup>&beta;</sup></strong>: express every vector of <strong>&gamma;</strong> (bottom) in terms of <strong>&beta;</strong> (top)."
+        },
+        custom: {
+          targetTop: "b", targetBot: "a",
+          aTop: "d", aBot: "c",
+          leftName: "Q", rightName: "P",
+          recipeQ: "Pin outer top <strong>b</strong>, cancel inner <strong>d</strong>: express <strong>d</strong> (bottom) in terms of <strong>b</strong> (top).",
+          recipeP: "Cancel inner <strong>c</strong>, pin outer bottom <strong>a</strong>: express <strong>a</strong> (bottom) in terms of <strong>c</strong> (top)."
+        }
+      };
+
+      var cobBtns = document.querySelectorAll("#cobPresetBtns .dash-btn");
+      var cobVisualRow = document.getElementById("cobVisualRow");
+      var cobRecipeQ = document.getElementById("cobRecipeQ");
+      var cobRecipeP = document.getElementById("cobRecipeP");
+
+      function renderCob(key) {
+        var s = cobScenarios[key];
+        if (!s || !cobVisualRow) return;
+        cobVisualRow.innerHTML =
+          '<div class="basis-box">B = [T]<span class="t-scripts"><span class="t-top">' + s.targetTop + '</span><span class="t-bot">' + s.targetBot + '</span></span></div>' +
+          '<span class="basis-eq-op">=</span>' +
+          '<div class="basis-box highlight-q">' + s.leftName + ' = [I]<span class="t-scripts"><span class="t-top">' + s.targetTop + '</span><span class="t-bot">' + s.aTop + '</span></span></div>' +
+          '<span class="cancel-badge cancel-g">' + s.aTop + ' cancels</span>' +
+          '<div class="basis-box highlight-a">A = [T]<span class="t-scripts"><span class="t-top">' + s.aTop + '</span><span class="t-bot">' + s.aBot + '</span></span></div>' +
+          '<span class="cancel-badge cancel-b">' + s.aBot + ' cancels</span>' +
+          '<div class="basis-box highlight-p">' + s.rightName + ' = [I]<span class="t-scripts"><span class="t-top">' + s.aBot + '</span><span class="t-bot">' + s.targetBot + '</span></span></div>';
+        if (cobRecipeQ) cobRecipeQ.innerHTML = s.recipeQ;
+        if (cobRecipeP) cobRecipeP.innerHTML = s.recipeP;
+      }
+
+      for (var c = 0; c < cobBtns.length; c++) {
+        (function (btn) {
+          btn.addEventListener("click", function () {
+            for (var k = 0; k < cobBtns.length; k++) cobBtns[k].classList.remove("active");
+            btn.classList.add("active");
+            renderCob(btn.getAttribute("data-cob"));
+          });
+        })(cobBtns[c]);
+      }
+      renderCob("std");
+    } catch (e) {}
+
+    /* --------------------------------------------------------------------
+       MODULE C: DASHBOARD 2 — 2x2 EQUIVALENCE & SIMILARITY LAB
+       -------------------------------------------------------------------- */
+    try {
+      var simIds = ["a11", "a12", "a21", "a22", "b11", "b12", "b21", "b22"];
+      var simInputs = simIds.map(function (id) { return document.getElementById(id); });
+
+      function calcRank2x2(m11, m12, m21, m22) {
+        var eps = 1e-9;
+        var det = m11 * m22 - m12 * m21;
+        if (Math.abs(det) > eps) return 2;
+        if (Math.abs(m11) > eps || Math.abs(m12) > eps || Math.abs(m21) > eps || Math.abs(m22) > eps) return 1;
+        return 0;
+      }
+
+      function isScalar2x2(m11, m12, m21, m22) {
+        var eps = 1e-9;
+        return Math.abs(m12) < eps && Math.abs(m21) < eps && Math.abs(m11 - m22) < eps;
+      }
+
+      function updateSimLab() {
+        var a11 = parseFloat(simInputs[0].value) || 0;
+        var a12 = parseFloat(simInputs[1].value) || 0;
+        var a21 = parseFloat(simInputs[2].value) || 0;
+        var a22 = parseFloat(simInputs[3].value) || 0;
+        var b11 = parseFloat(simInputs[4].value) || 0;
+        var b12 = parseFloat(simInputs[5].value) || 0;
+        var b21 = parseFloat(simInputs[6].value) || 0;
+        var b22 = parseFloat(simInputs[7].value) || 0;
+
+        var rA = calcRank2x2(a11, a12, a21, a22);
+        var dA = a11 * a22 - a12 * a21;
+        var tA = a11 + a22;
+
+        var rB = calcRank2x2(b11, b12, b21, b22);
+        var dB = b11 * b22 - b12 * b21;
+        var tB = b11 + b22;
+
+        document.getElementById("rankA").textContent = rA;
+        document.getElementById("detA").textContent = fmtNum(dA);
+        document.getElementById("trA").textContent = fmtNum(tA);
+        document.getElementById("rankB").textContent = rB;
+        document.getElementById("detB").textContent = fmtNum(dB);
+        document.getElementById("trB").textContent = fmtNum(tB);
+
+        var equivEl = document.getElementById("equivVerdict");
+        var simEl = document.getElementById("simVerdict");
+
+        if (rA === rB) {
+          equivEl.className = "verdict-banner verdict-pass";
+          equivEl.textContent = "Equivalence: YES \u2014 Both matrices are 2 \u00D7 2 and share Rank = " + rA + ".";
+        } else {
+          equivEl.className = "verdict-banner verdict-fail";
+          equivEl.textContent = "Equivalence: NO \u2014 Rank(A) = " + rA + " \u2260 Rank(B) = " + rB + ".";
+        }
+
+        var eps = 1e-9;
+        var sameRank = rA === rB;
+        var sameDet = Math.abs(dA - dB) < eps;
+        var sameTr = Math.abs(tA - tB) < eps;
+
+        if (!sameRank || !sameDet || !sameTr) {
+          var diffs = [];
+          if (!sameRank) diffs.push("Rank");
+          if (!sameDet) diffs.push("Determinant");
+          if (!sameTr) diffs.push("Trace");
+          simEl.className = "verdict-banner verdict-fail";
+          simEl.textContent = "Similarity: NO \u2014 Necessary condition failed (" + diffs.join(", ") + " do not match).";
+          return;
+        }
+
+        var scalA = isScalar2x2(a11, a12, a21, a22);
+        var scalB = isScalar2x2(b11, b12, b21, b22);
+
+        if (scalA !== scalB) {
+          simEl.className = "verdict-banner verdict-fail";
+          simEl.textContent = "Similarity: NO \u2014 Rank, Det, and Trace all match, yet one matrix is a scalar matrix (\u03B1I\u2082) which is ONLY similar to itself!";
+        } else {
+          simEl.className = "verdict-banner verdict-pass";
+          simEl.textContent = "Similarity: YES \u2014 There exists an invertible 2 \u00D7 2 matrix P such that B = P\u207B\u00B9AP.";
+        }
+      }
+
+      var simPresets = {
+        counter:  [1, 0, 0, 1, 1, 1, 0, 1],
+        detdiff:  [2, 0, 0, 2, 2, 1, 1, 2],
+        similar:  [2, 1, 0, 1, 2, 2, 0, 1],
+        rankdiff: [1, 2, 2, 4, 1, 0, 0, 1]
+      };
+
+      var simBtns = document.querySelectorAll("#simPresetBtns .dash-btn");
+      for (var s = 0; s < simBtns.length; s++) {
+        (function (btn) {
+          btn.addEventListener("click", function () {
+            for (var k = 0; k < simBtns.length; k++) simBtns[k].classList.remove("active");
+            btn.classList.add("active");
+            var vals = simPresets[btn.getAttribute("data-sim")];
+            for (var idx = 0; idx < vals.length; idx++) simInputs[idx].value = vals[idx];
+            updateSimLab();
+          });
+        })(simBtns[s]);
+      }
+
+      for (var j = 0; j < simInputs.length; j++) {
+        simInputs[j].addEventListener("input", updateSimLab);
+      }
+      updateSimLab();
+    } catch (e) {}
+
+    /* --------------------------------------------------------------------
+       MODULE D: DASHBOARD 3 — 2D AFFINE SUBSPACE & TRANSLATION EXPLORER
+       -------------------------------------------------------------------- */
+    try {
+      var affCanvas = document.getElementById("affineCanvas");
+      var affCtx = affCanvas ? affCanvas.getContext("2d") : null;
+      var affM = document.getElementById("affM");
+      var affVx = document.getElementById("affVx");
+      var affVy = document.getElementById("affVy");
+      var affAltVBtn = document.getElementById("affAltVBtn");
+      var affOriginBtn = document.getElementById("affOriginBtn");
+
+      function drawAffine() {
+        if (!affCanvas || !affCtx) return;
+        var pal = getThemePalette();
+        var w = affCanvas.width;
+        var h = affCanvas.height;
+        var cx = w / 2;
+        var cy = h / 2;
+        var scale = 28;
+
+        var m = parseFloat(affM.value);
+        var vx = parseFloat(affVx.value);
+        var vy = parseFloat(affVy.value);
+        var c = vy - m * vx;
+
+        document.getElementById("affMVal").textContent = m.toFixed(1);
+        document.getElementById("affVxVal").textContent = vx.toFixed(1);
+        document.getElementById("affVyVal").textContent = vy.toFixed(1);
+
+        var sign = c >= 0 ? " + " : " \u2212 ";
+        document.getElementById("affEqOut").textContent = "y = " + m.toFixed(1) + "x" + sign + Math.abs(c).toFixed(1);
+        document.getElementById("affUOut").textContent = "span{(1, " + m.toFixed(1) + ")}  (dim = 1)";
+        document.getElementById("affVOut").textContent = "(" + vx.toFixed(1) + ", " + vy.toFixed(1) + ")";
+
+        var statusEl = document.getElementById("affStatusOut");
+        if (Math.abs(c) < 1e-6) {
+          statusEl.className = "verdict-banner verdict-pass";
+          statusEl.textContent = "BOTH a Vector Subspace AND an Affine Subspace (passes through origin, c = 0)!";
+        } else {
+          statusEl.className = "verdict-banner verdict-warn";
+          statusEl.textContent = "Affine Subspace ONLY (shifted with y-intercept c = " + c.toFixed(1) + "; origin (0,0) is NOT on L).";
+        }
+
+        drawCoordGrid(affCtx, w, h, cx, cy, scale, pal);
+
+        function toX(x) { return cx + x * scale; }
+        function toY(y) { return cy - y * scale; }
+
+        // Unique vector subspace U: y = mx (dashed primary)
+        affCtx.save();
+        affCtx.strokeStyle = pal.primary;
+        affCtx.lineWidth = 2.6;
+        affCtx.setLineDash([7, 5]);
+        affCtx.beginPath();
+        affCtx.moveTo(toX(-12), toY(m * -12));
+        affCtx.lineTo(toX(12), toY(m * 12));
+        affCtx.stroke();
+        affCtx.restore();
+
+        // Affine subspace L: y = mx + c (solid teal)
+        affCtx.save();
+        affCtx.strokeStyle = pal.teal;
+        affCtx.lineWidth = 3.2;
+        affCtx.beginPath();
+        affCtx.moveTo(toX(-12), toY(m * -12 + c));
+        affCtx.lineTo(toX(12), toY(m * 12 + c));
+        affCtx.stroke();
+        affCtx.restore();
+
+        // Translating vector v from origin to (vx, vy)
+        if (Math.hypot(vx, vy) > 0.05) {
+          drawArrow(affCtx, toX(0), toY(0), toX(vx), toY(vy), pal.rose, 2.8);
+        }
+
+        // Origin dot & v dot
+        affCtx.fillStyle = pal.text;
+        affCtx.beginPath();
+        affCtx.arc(toX(0), toY(0), 4.5, 0, Math.PI * 2);
+        affCtx.fill();
+
+        affCtx.fillStyle = pal.rose;
+        affCtx.beginPath();
+        affCtx.arc(toX(vx), toY(vy), 5.5, 0, Math.PI * 2);
+        affCtx.fill();
+
+        // Crisp legend box
+        affCtx.save();
+        affCtx.fillStyle = pal.legendBg;
+        affCtx.strokeStyle = pal.legendBorder;
+        affCtx.lineWidth = 1;
+        affCtx.beginPath();
+        affCtx.rect(10, 10, 232, 62);
+        affCtx.fill();
+        affCtx.stroke();
+        affCtx.font = "bold 12px sans-serif";
+        affCtx.textAlign = "left";
+        affCtx.fillStyle = pal.primary;
+        affCtx.fillText("----  U: Vector Subspace (unique)", 18, 28);
+        affCtx.fillStyle = pal.teal;
+        affCtx.fillText("\u2014\u2014  L = v + U: Affine Subspace", 18, 46);
+        affCtx.fillStyle = pal.rose;
+        affCtx.fillText("\u2794  v = (" + vx.toFixed(1) + ", " + vy.toFixed(1) + ") (not unique)", 18, 64);
+        affCtx.restore();
+      }
+
+      if (affM && affVx && affVy) {
+        affM.addEventListener("input", drawAffine);
+        affVx.addEventListener("input", drawAffine);
+        affVy.addEventListener("input", drawAffine);
+      }
+
+      if (affAltVBtn) {
+        affAltVBtn.addEventListener("click", function () {
+          var m = parseFloat(affM.value);
+          var vx = parseFloat(affVx.value);
+          var vy = parseFloat(affVy.value);
+          var c = vy - m * vx;
+          var candidates = [];
+          for (var xi = -8; xi <= 8; xi++) {
+            var x = xi * 0.5;
+            var y = m * x + c;
+            var snappedY = Math.round(y * 2) / 2;
+            if (Math.abs(x - vx) >= 0.5 && Math.abs(y - snappedY) < 1e-6 && snappedY >= -4 && snappedY <= 4) {
+              candidates.push({ x: x, y: snappedY });
+            }
+          }
+          if (candidates.length > 0) {
+            var pick = candidates[Math.floor(Math.random() * candidates.length)];
+            affVx.value = pick.x;
+            affVy.value = pick.y;
+            drawAffine();
+          }
+        });
+      }
+
+      if (affOriginBtn) {
+        affOriginBtn.addEventListener("click", function () {
+          affVx.value = 0;
+          affVy.value = 0;
+          drawAffine();
+        });
+      }
+
+      redrawCallbacks.push(drawAffine);
+      drawAffine();
+    } catch (e) {}
+
+    /* --------------------------------------------------------------------
+       MODULE E: DASHBOARD 4 — VECTOR GEOMETRY & WEIGHTED INNER PRODUCT LAB
+       -------------------------------------------------------------------- */
+    try {
+      var vecCanvas = document.getElementById("vecCanvas");
+      var vecCtx = vecCanvas ? vecCanvas.getContext("2d") : null;
+      var uxS = document.getElementById("uxSlider");
+      var uyS = document.getElementById("uySlider");
+      var vxS = document.getElementById("vxSlider");
+      var vyS = document.getElementById("vySlider");
+      var w1S = document.getElementById("w1Slider");
+      var w2S = document.getElementById("w2Slider");
+
+      function drawVectors() {
+        if (!vecCanvas || !vecCtx) return;
+        var pal = getThemePalette();
+        var w = vecCanvas.width;
+        var h = vecCanvas.height;
+        var cx = w / 2;
+        var cy = h / 2;
+        var scale = 27;
+
+        var ux = parseFloat(uxS.value), uy = parseFloat(uyS.value);
+        var vx = parseFloat(vxS.value), vy = parseFloat(vyS.value);
+        var w1 = parseFloat(w1S.value), w2 = parseFloat(w2S.value);
+
+        document.getElementById("uLabel").textContent = "(" + ux + ", " + uy + ")";
+        document.getElementById("vLabel").textContent = "(" + vx + ", " + vy + ")";
+        var wSign = w2 >= 0 ? " + " : " \u2212 ";
+        document.getElementById("wLabel").textContent = w1 + "u\u2081v\u2081" + wSign + Math.abs(w2) + "u\u2082v\u2082";
+
+        var ip = w1 * ux * vx + w2 * uy * vy;
+        var uu = w1 * ux * ux + w2 * uy * uy;
+        var vv = w1 * vx * vx + w2 * vy * vy;
+        var validIP = w1 > 0 && w2 > 0;
+
+        document.getElementById("ipOut").textContent = fmtNum(ip);
+        var banner = document.getElementById("ipValidBanner");
+
+        if (validIP) {
+          var normU = Math.sqrt(uu);
+          var normV = Math.sqrt(vv);
+          document.getElementById("normUOut").textContent = normU.toFixed(2);
+          document.getElementById("normVOut").textContent = normV.toFixed(2);
+          if (normU > 1e-9 && normV > 1e-9) {
+            var cosT = Math.max(-1, Math.min(1, ip / (normU * normV)));
+            var deg = Math.acos(cosT) * (180 / Math.PI);
+            document.getElementById("angleOut").textContent = deg.toFixed(1) + "\u00B0";
+          } else {
+            document.getElementById("angleOut").textContent = "N/A";
+          }
+          banner.className = "verdict-banner verdict-pass";
+          banner.textContent = "Valid Inner Product! Both w\u2081 = " + w1 + " > 0 and w\u2082 = " + w2 + " > 0 satisfy Positivity, Symmetry, and Bilinearity.";
+        } else {
+          document.getElementById("normUOut").textContent = uu >= 0 ? Math.sqrt(uu).toFixed(2) : "Invalid";
+          document.getElementById("normVOut").textContent = vv >= 0 ? Math.sqrt(vv).toFixed(2) : "Invalid";
+          document.getElementById("angleOut").textContent = "Invalid";
+          banner.className = "verdict-banner verdict-fail";
+          banner.textContent = "NOT an Inner Product! Positivity FAILS because w\u2081 or w\u2082 \u2264 0 (a non-zero vector can give \u27E8v, v\u27E9 \u2264 0).";
+        }
+
+        drawCoordGrid(vecCtx, w, h, cx, cy, scale, pal);
+
+        function toX(x) { return cx + x * scale; }
+        function toY(y) { return cy - y * scale; }
+
+        // Angle arc between u and v
+        if (Math.hypot(ux, uy) > 0.1 && Math.hypot(vx, vy) > 0.1) {
+          var a1 = Math.atan2(-uy, ux);
+          var a2 = Math.atan2(-vy, vx);
+          var diff = a2 - a1;
+          while (diff > Math.PI) diff -= 2 * Math.PI;
+          while (diff < -Math.PI) diff += 2 * Math.PI;
+          vecCtx.save();
+          vecCtx.strokeStyle = pal.amber;
+          vecCtx.lineWidth = 2.4;
+          vecCtx.beginPath();
+          vecCtx.arc(cx, cy, 34, a1, a1 + diff, diff < 0);
+          vecCtx.stroke();
+          vecCtx.restore();
+        }
+
+        // Vector u
+        if (Math.hypot(ux, uy) > 0.05) {
+          drawArrow(vecCtx, cx, cy, toX(ux), toY(uy), pal.primary, 3.2);
+          vecCtx.font = "bold 13px sans-serif";
+          vecCtx.textAlign = "left";
+          vecCtx.fillStyle = pal.primary;
+          vecCtx.fillText("u(" + ux + "," + uy + ")", toX(ux) + 7, toY(uy) - 6);
+        }
+
+        // Vector v
+        if (Math.hypot(vx, vy) > 0.05) {
+          drawArrow(vecCtx, cx, cy, toX(vx), toY(vy), pal.teal, 3.2);
+          vecCtx.font = "bold 13px sans-serif";
+          vecCtx.textAlign = "left";
+          vecCtx.fillStyle = pal.teal;
+          vecCtx.fillText("v(" + vx + "," + vy + ")", toX(vx) + 7, toY(vy) - 6);
+        }
+
+        // Origin dot
+        vecCtx.fillStyle = pal.text;
+        vecCtx.beginPath();
+        vecCtx.arc(cx, cy, 4.2, 0, Math.PI * 2);
+        vecCtx.fill();
+
+        // Legend box
+        vecCtx.save();
+        vecCtx.fillStyle = pal.legendBg;
+        vecCtx.strokeStyle = pal.legendBorder;
+        vecCtx.lineWidth = 1;
+        vecCtx.beginPath();
+        vecCtx.rect(10, 10, 175, 48);
+        vecCtx.fill();
+        vecCtx.stroke();
+        vecCtx.font = "bold 12px sans-serif";
+        vecCtx.textAlign = "left";
+        vecCtx.fillStyle = pal.primary;
+        vecCtx.fillText("\u2794  u = (" + ux + ", " + uy + ")", 18, 28);
+        vecCtx.fillStyle = pal.teal;
+        vecCtx.fillText("\u2794  v = (" + vx + ", " + vy + ")", 18, 46);
+        vecCtx.restore();
+      }
+
+      var vecPresets = {
+        std:      [3, 4, -1, 2, 1, 1],
+        ortho:    [3, 0, 0, 4, 1, 1],
+        weighted: [2, 1, 1, 3, 3, 4],
+        invalid:  [1, 3, 2, 1, 1, -1]
+      };
+
+      var vecBtns = document.querySelectorAll("#vecPresetBtns .dash-btn");
+      for (var v = 0; v < vecBtns.length; v++) {
+        (function (btn) {
+          btn.addEventListener("click", function () {
+            for (var k = 0; k < vecBtns.length; k++) vecBtns[k].classList.remove("active");
+            btn.classList.add("active");
+            var p = vecPresets[btn.getAttribute("data-vec")];
+            uxS.value = p[0]; uyS.value = p[1];
+            vxS.value = p[2]; vyS.value = p[3];
+            w1S.value = p[4]; w2S.value = p[5];
+            drawVectors();
+          });
+        })(vecBtns[v]);
+      }
+
+      var sliders = [uxS, uyS, vxS, vyS, w1S, w2S];
+      for (var m = 0; m < sliders.length; m++) {
+        if (sliders[m]) sliders[m].addEventListener("input", drawVectors);
+      }
+
+      redrawCallbacks.push(drawVectors);
+      drawVectors();
+    } catch (e) {}
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initM2W7);
+  } else {
+    initM2W7();
+  }
+})();
+</script>
+</body>
+</html>
